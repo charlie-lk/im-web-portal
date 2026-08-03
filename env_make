@@ -1,0 +1,7 @@
+# copy this to env_make
+# PORTS = -p 9002:8080
+
+#VOLUMES = -v /var/log/docker:/var/log
+
+ENV = \
+  -e BT_BACKEND_TOKEN=$(BT_BACKEND_TOKEN)
