@@ -1,11 +1,510 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>File Server</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventive Mechanics | AI-Powered Cinematic Advertising</title>
+    <meta name="description" content="Inventive Mechanics combines elite creative directors with cutting-edge AI to produce premium cinematic advertisements at lightning speed.">
+    <!-- Google Fonts: Plus Jakarta Sans for headings, Inter for body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Google scoial media icons-->
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
-  <h1>It works!</h1>
-  <p>Drop files into the <code>public</code> directory to serve them.</p>
+
+    <!-- Floating Navigation Bar -->
+    <header class="navbar-wrapper">
+        <nav class="navbar container">
+            <div class="logo">
+                <span class="logo-dot"></span>
+                <span class="logo-text">INVENTIVE MECHANICS</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#vision" class="nav-link">Our Vision</a></li>
+                <li><a href="#why-us" class="nav-link">Why Us</a></li>
+                <li><a href="#collaboration" class="nav-link">AI + Human</a></li>
+                <li><a href="#studio" class="nav-link">Creative Studio</a></li>
+                <li><a href="#our-work" class="nav-link">Our Work</a></li>
+            </ul>
+            <div class="nav-cta">
+                <a href="#why-us" class="btn btn-sm btn-glass">Explore Agency</a>
+            </div>
+            <button class="mobile-menu-toggle" aria-label="Toggle Navigation">
+                <i data-lucide="menu"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav-drawer">
+        <button class="mobile-menu-close" aria-label="Close Navigation">
+            <i data-lucide="x"></i>
+        </button>
+        <ul class="mobile-nav-links">
+            <li><a href="#vision" class="mobile-nav-link">Our Vision</a></li>
+            <li><a href="#why-us" class="mobile-nav-link">Why Us</a></li>
+            <li><a href="#collaboration" class="mobile-nav-link">AI + Human</a></li>
+            <li><a href="#studio" class="mobile-nav-link">Creative Studio</a></li>
+            <li><a href="#our-work" class="mobile-nav-link">Our Work</a></li>
+        </ul>
+    </div>
+
+    <!-- 1. Hero Section -->
+    <section id="hero" class="hero-section">
+        <!-- Cinematic Background Video Montage -->
+        <div class="hero-video-container">
+            <video class="hero-video active" autoplay loop muted playsinline src="assets/Video 1.mp4" data-index="0"></video>
+            <video class="hero-video" autoplay loop muted playsinline src="assets/Video 2.mp4" data-index="1"></video>
+            <video class="hero-video" autoplay loop muted playsinline src="assets/Video 3.mp4" data-index="2"></video>
+            <video class="hero-video" autoplay loop muted playsinline src="assets/Video 4.mp4" data-index="3"></video>
+            <div class="hero-overlay"></div>
+        </div>
+
+        <!-- Floating Particles Canvas -->
+        <canvas id="hero-particles" class="particles-canvas"></canvas>
+
+        <div class="hero-content container">
+            <div class="hero-badge reveal-fade">
+                <span class="badge-dot"></span>
+                <span>The Future of Advertising</span>
+            </div>
+            <h1 class="hero-headline reveal-text">
+                <span>Human Creativity.</span>
+                <span>AI Speed.</span>
+                <span class="gradient-text">Cinematic Results.</span>
+            </h1>
+            <p class="hero-subtext reveal-fade">
+                Inventive Mechanics integrates artificial intelligence with experienced creative directors to build cinematic commercial campaigns in hours, not weeks.
+            </p>
+            <div class="hero-actions reveal-fade">
+                <a href="#why-us" class="btn btn-primary">
+                    Explore Workflow
+                    <i data-lucide="arrow-right" class="icon-right"></i>
+                </a>
+                <a href="#vision" class="btn btn-secondary">See Our Vision</a>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- 2. Why Inventive Mechanics -->
+    <section id="why-us" class="why-us-section section-padding">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-subtitle">A New Paradigm</span>
+                <h2 class="section-title">Advertising Has Changed.</h2>
+                <p class="section-description">
+                    Traditional production takes weeks and costs a fortune. We use AI-assisted tools to deliver production-grade campaigns in days, preserving creative genius without the bloat.
+                </p>
+            </div>
+
+            <!-- Comparison Cards Grid -->
+            <div class="comparison-grid">
+                <!-- Traditional Card -->
+                <div class="comparison-card traditional reveal-left">
+                    <div class="card-glow"></div>
+                    <div class="card-header">
+                        <div class="card-icon-wrapper red-theme">
+                            <i data-lucide="clock"></i>
+                        </div>
+                        <h3>Traditional Production</h3>
+                        <p class="card-tagline">Slow, fragmented, and costly</p>
+                    </div>
+                    <ul class="comparison-list">
+                        <li>
+                            <i data-lucide="x-circle" class="list-icon-negative"></i>
+                            <div>
+                                <strong>Long Meetings</strong>
+                                <p>Weeks spent aligning stakeholders and agency teams.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i data-lucide="x-circle" class="list-icon-negative"></i>
+                            <div>
+                                <strong>Manual Storyboards</strong>
+                                <p>Hand-drawn storyboards requiring multiple iterations.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i data-lucide="x-circle" class="list-icon-negative"></i>
+                            <div>
+                                <strong>Slow Revisions</strong>
+                                <p>Days or weeks to render and approve minor edits.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i data-lucide="x-circle" class="list-icon-negative"></i>
+                            <div>
+                                <strong>High Shooting Budgets</strong>
+                                <p>Heavy gear, massive crews, travel, and filming delays.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Inventive Mechanics Card -->
+                <div class="comparison-card premium-shadow reveal-right">
+                    <div class="card-glow accent-glow"></div>
+                    <div class="card-header">
+                        <div class="card-icon-wrapper blue-theme">
+                            <i data-lucide="zap"></i>
+                        </div>
+                        <h3>Inventive Mechanics</h3>
+                        <p class="card-tagline">AI efficiency under creative direction</p>
+                    </div>
+                    <ul class="comparison-list">
+                        <li>
+                            <i data-lucide="check-circle-2" class="list-icon-positive"></i>
+                            <div>
+                                <strong>AI Storyboarding</strong>
+                                <p>Instant visual ideas generated directly from strategy notes.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i data-lucide="check-circle-2" class="list-icon-positive"></i>
+                            <div>
+                                <strong>Neural Scene Synthesis</strong>
+                                <p>Photo-realistic and cinematic AI scene generation in real-time.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i data-lucide="check-circle-2" class="list-icon-positive"></i>
+                            <div>
+                                <strong>Expert Creative Direction</strong>
+                                <p>Film directors curate, polish, and shape details for high premium output.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i data-lucide="check-circle-2" class="list-icon-positive"></i>
+                            <div>
+                                <strong>Rapid Iterative Pipeline</strong>
+                                <p>Modify frames, scenes, and music at the speed of thought.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. AI + Human Collaboration -->
+    <section id="collaboration" class="collab-section section-padding bg-soft">
+        <div class="container">
+            <div class="collab-grid">
+                <!-- Info Column -->
+                <div class="collab-info reveal-left">
+                    <span class="section-subtitle">Symphony of Minds</span>
+                    <h2 class="section-title">Human Vision.<br>Artificial Intelligence.<br><span class="gradient-text">Extraordinary Campaigns.</span></h2>
+                    <p class="section-description">
+                        We don't replace humans with algorithms. We empower elite creative directors with AI tools to build high-concept visuals, custom soundtracking, and cinematic effects seamlessly. 
+                    </p>
+                    <div class="collab-features">
+                        <div class="collab-feature-item">
+                            <div class="feature-icon"><i data-lucide="users"></i></div>
+                            <div>
+                                <h4>Elite Curators</h4>
+                                <p>Directors maintain control of storytelling and pacing.</p>
+                            </div>
+                        </div>
+                        <div class="collab-feature-item">
+                            <div class="feature-icon"><i data-lucide="cpu"></i></div>
+                            <div>
+                                <h4>Generative Synthesizers</h4>
+                                <p>AI produces infinite raw cinematic material on command.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visual Column -->
+                <div class="collab-visual reveal-right">
+                    <div class="visual-container glass-card">
+                        <img src="assets/collaboration.jpg" alt="AI and Human Collaboration Workspace" class="collab-image">
+                        <!-- Dynamic SVG Linking Nodes Overlay -->
+                        <svg class="collab-connections-svg" viewBox="0 0 500 300">
+                            <!-- SVG Path will be animated in CSS/JS -->
+                            <path class="connection-line" d="M 50,150 Q 250,50 450,150" fill="none" stroke="url(#cyan-purple-gradient)" stroke-width="2" stroke-dasharray="8,6" />
+                            <path class="connection-line-2" d="M 50,150 Q 250,250 450,150" fill="none" stroke="url(#cyan-purple-gradient)" stroke-width="2" stroke-dasharray="6,4" />
+                            <circle class="connection-node start" cx="50" cy="150" r="6" fill="#4f46e5" />
+                            <circle class="connection-node end" cx="450" cy="150" r="6" fill="#06b6d4" />
+                            <circle class="moving-particle-1" r="4" fill="#8b5cf6" />
+                            <circle class="moving-particle-2" r="4" fill="#06b6d4" />
+                            <defs>
+                                <linearGradient id="cyan-purple-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#4f46e5" />
+                                    <stop offset="50%" stop-color="#8b5cf6" />
+                                    <stop offset="100%" stop-color="#06b6d4" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <span class="label-badge badge-human">Human Director</span>
+                        <span class="label-badge badge-ai">Creative Engine</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Inside Our Creative Room -->
+    <section id="studio" class="studio-section section-padding">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-subtitle">Behind The Scenes</span>
+                <h2 class="section-title">Inside Our Creative Room</h2>
+                <p class="section-description">
+                    Step into our digital-first creative lab. Here, strategy intersects with real-time neural renderings, bringing ideas to screen faster than ever before.
+                </p>
+            </div>
+
+            <!-- Parallax Cinematic Cards -->
+            <div class="studio-cards-grid">
+                <!-- Card 1 -->
+                <div class="studio-card reveal-up">
+                    <div class="studio-image-wrapper">
+                        <img src="assets/creative_room_1.jpg" alt="Directors reviewing AI concepts on digital whiteboard" class="studio-img">
+                        <div class="image-gradient-overlay"></div>
+                    </div>
+                    <div class="studio-card-content">
+                        <h3>Strategy & Real-Time Concepting</h3>
+                        <p>We translate raw client briefs into visual concept boards within minutes, aligning on cinematic tone and direction instantly.</p>
+                        <div class="card-footer-info">
+                            <span>01 / PRE-PRODUCTION</span>
+                            <span class="badge-pill">AI Storyboarding</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="studio-card reveal-up">
+                    <div class="studio-image-wrapper">
+                        <img src="assets/creative_room_2.jpg" alt="Video editor compiling visual segments on timeline" class="studio-img">
+                        <div class="image-gradient-overlay"></div>
+                    </div>
+                    <div class="studio-card-content">
+                        <h3>Cinematic Editing & Synthesis</h3>
+                        <p>Our editing rooms synthesize generative scenes, motion graphics, and rich audio profiles into cohesive high-concept campaigns.</p>
+                        <div class="card-footer-info">
+                            <span>02 / EDIT & COMPOSITE</span>
+                            <span class="badge-pill">Neural Compositing</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- 7. Our Philosophy -->
+    <section class="philosophy-section section-padding bg-gradient-soft">
+        <div class="container text-center">
+            <div class="quote-wrapper reveal-up">
+                <i data-lucide="quote" class="quote-icon"></i>
+                <blockquote class="philosophy-quote">
+                    "Great advertising is not created by replacing humans with AI. It is created by giving creative people superhuman speed."
+                </blockquote>
+                <cite class="philosophy-cite">Inventive Mechanics Manifesto</cite>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Future Vision -->
+    <section id="vision" class="vision-section section-padding">
+        <!-- Floating Canvas background -->
+        <canvas id="vision-particles" class="particles-canvas"></canvas>
+        <div class="container">
+            <div class="vision-grid">
+                <!-- Text Area -->
+                <div class="vision-content reveal-left">
+                    <span class="section-subtitle">Looking Forward</span>
+                    <h2 class="section-title">The Future of Cinematic Narration</h2>
+                    <p class="section-description">
+                        We believe that story is everything. Our vision is to democratize elite-level commercial aesthetics, enabling startups and global brands alike to release studio-grade visual campaigns instantly. 
+                    </p>
+                    <p class="section-description">
+                        By integrating machine intelligence and real-time canvas rendering directly with editorial insight, we are designing the next era of advertising.
+                    </p>
+                </div>
+
+                <!-- Abstract Illustration Area -->
+                <div class="vision-graphic-container reveal-right">
+                    <div class="vision-glass-container glass-card">
+                        <img src="assets/future_vision.jpg" alt="Future AI Creativity illustration" class="vision-image">
+                        <div class="vision-glow-element"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8.5. Our Work Section -->
+    <section id="our-work" class="work-section section-padding bg-soft">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-subtitle">Showcase</span>
+                <h2 class="section-title">Our Work</h2>
+                <p class="section-description">
+                    Cinematic campaigns created with expert creative direction and advanced AI synthesis. Hover to play.
+                </p>
+            </div>
+            
+            <!-- Video Slider/Carousel Wrapper -->
+            <div class="carousel-container reveal-up">
+                <button class="carousel-control prev" aria-label="Previous Slide">
+                    <i data-lucide="chevron-left"></i>
+                </button>
+                
+                <div class="carousel-track-container">
+                    <div class="carousel-track">
+                        <!-- Slide 1 -->
+                        <div class="carousel-slide">
+                            <div class="video-card glass-card">
+                                <div class="video-wrapper">
+                                    <video src="assets/Video 1.mp4" autoplay loop muted playsinline class="carousel-video"></video>
+                                </div>
+                                <div class="video-info">
+                                    <h4>Luxury Automotive Spot</h4>
+                                    <p>Conceptual AI-assisted campaign for premium vehicle launch.</p>
+                                    <span class="badge-pill">Automotive</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Slide 2 -->
+                        <div class="carousel-slide">
+                            <div class="video-card glass-card">
+                                <div class="video-wrapper">
+                                    <iframe
+                                        class="carousel-video"
+                                        src="https://www.youtube.com/embed/62bIsvRcPv0?autoplay=1&mute=1&playsinline=1&loop=1&playlist=62bIsvRcPv0&controls=0&rel=0"
+                                        title="YouTube video"
+                                        frameborder="0"
+                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                        allowfullscreen>
+                                    </iframe>
+                                </div>
+                                <div class="video-info">
+                                    <h4>High Fashion Editorial</h4>
+                                    <p>Pioneering visual aesthetics generated in digital studios.</p>
+                                    <span class="badge-pill">Fashion</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Slide 3 -->
+                        <div class="carousel-slide">
+                            <div class="video-card glass-card">
+                                <div class="video-wrapper">
+                                    <video src="assets/Video 3.mp4" autoplay loop muted playsinline class="carousel-video"></video>
+                                </div>
+                                <div class="video-info">
+                                    <h4>Tech Product Commercial</h4>
+                                    <p>Macro design focus and fluid visual transitions.</p>
+                                    <span class="badge-pill">Technology</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Slide 4 -->
+                        <div class="carousel-slide">
+                            <div class="video-card glass-card">
+                                <div class="video-wrapper">
+                                    <video src="assets/Video 4.mp4" autoplay loop muted playsinline class="carousel-video"></video>
+                                </div>
+                                <div class="video-info">
+                                    <h4>Cinematic Drone Shots</h4>
+                                    <p>Atmospheric background captures and dynamic compositions.</p>
+                                    <span class="badge-pill">Cinematic</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="carousel-control next" aria-label="Next Slide">
+                    <i data-lucide="chevron-right"></i>
+                </button>
+            </div>
+            
+            <!-- Carousel Pagination Dots -->
+            <div class="carousel-dots">
+                <span class="dot active" data-index="0"></span>
+                <span class="dot" data-index="1"></span>
+                <span class="dot" data-index="2"></span>
+                <span class="dot" data-index="3"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. Footer -->
+    <footer class="footer-section">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <div class="logo">
+                    <span class="logo-dot"></span>
+                    <span class="logo-text">INVENTIVE MECHANICS</span>
+                </div>
+                <p class="footer-desc">
+                    Fusing AI capabilities with world-class design logic to create cinematic advertising.
+                </p>
+                <div class="footer-socials">
+                    <a href="https://youtube.com/@colorspace-sinhala?si=VXHr6yb65pX7h0zN" target="_blank" aria-label="youtube"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-nav">
+            <h4>Navigation</h4>
+            <ul>
+                <li><a href="#vision">Our Vision</a></li>
+                <li><a href="#why-us">Why Us</a></li>
+                <li><a href="#collaboration">AI & Human</a></li>
+                <li><a href="#studio">Creative Studio</a></li>
+                <li><a href="#our-work">Our Work</a></li>
+            </ul>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="footer-contact">
+            <h4>Contact Info</h4>
+
+            <div class="contact-item">
+                <i class="fa-solid fa-phone"></i>
+                <p>+94 760868279</p>
+            </div>
+
+            <div class="contact-item">
+                <i class="fa-solid fa-envelope"></i>
+                <p>
+                    colorsspace6@gmail.com
+                </p>
+            </div>
+
+            <div class="contact-item">
+                <i class="fa-solid fa-location-dot"></i>
+                <p>
+                    No. 2 Malwatta Road,<br>
+                    Matale,<br>
+                    Sri Lanka
+                </p>
+            </div>
+        </div>
+
+        </div>
+        <div class="footer-bottom container">
+            <p>&copy; 2026 Inventive Mechanics. All rights reserved. Made for cinematic impact.</p>
+            <div class="footer-legal">
+                <p>Privacy Policy</p>
+                <p>Terms of Service</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- GSAP CDN Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <!-- Custom Logic Script -->
+    <script src="app.js"></script>
 </body>
 </html>
