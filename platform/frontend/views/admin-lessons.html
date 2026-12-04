@@ -1,0 +1,173 @@
+<div class="container admin-lessons-page">
+  <!-- Header -->
+  <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+    <div>
+      <h1 style="font-size: 1.85rem; font-weight: 800; color: var(--secondary);">
+        පාඩම් කළමනාකරණය (Lesson Management)
+      </h1>
+      <p style="color: var(--text-muted); font-size: 0.95rem;">
+        පාඨමාලාවන් යටතේ වීඩියෝ පාඩම් එක් කිරීම, අනුපිළිවෙල සැකසීම සහ වීඩියෝ ගොනු සම්බන්ධ කිරීම.
+      </p>
+    </div>
+
+    <button class="btn btn-primary" ng-click="openCreateModal()" ng-disabled="!selectedCourseId">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+      නව පාඩමක් (Add Lesson)
+    </button>
+  </div>
+
+  <!-- Course Selector Filter -->
+  <div class="card" style="margin-bottom: 1.5rem; padding: 1.25rem;">
+    <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
+      <label style="font-weight: 700; color: var(--secondary);">පාඨමාලාව තෝරන්න (Select Course):</label>
+      <select class="form-input" style="max-width: 480px;" ng-model="selectedCourseId" ng-change="loadLessons()">
+        <option ng-repeat="c in courses" value="{{c.id}}">{{c.title}} ({{c.category}})</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Lessons Table -->
+  <div class="table-responsive">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width: 70px;">Order</th>
+          <th>පාඩමේ නම (Lesson Title)</th>
+          <th>වීඩියෝ ගොනුව (Video Path)</th>
+          <th>කාලය (Duration)</th>
+          <th>වර්ගය (Access)</th>
+          <th>තත්වය (Status)</th>
+          <th style="text-align: right;">ක්‍රියාමාර්ග (Actions)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr ng-repeat="lesson in lessons">
+          <td>
+            <span style="display: inline-block; width: 28px; height: 28px; background: var(--bg-body); border: 1px solid var(--border); border-radius: var(--radius-sm); text-align: center; line-height: 28px; font-weight: 700;">
+              {{lesson.lesson_order}}
+            </span>
+          </td>
+          <td>
+            <div style="font-weight: 700; color: var(--secondary);">{{lesson.title}}</div>
+            <div style="font-size: 0.8rem; color: var(--text-muted); max-width: 320px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+              {{lesson.description}}
+            </div>
+          </td>
+          <td>
+            <span style="font-family: monospace; font-size: 0.8rem; background: #f1f5f9; padding: 0.2rem 0.4rem; border-radius: var(--radius-sm);">
+              {{lesson.video_path || 'No video assigned'}}
+            </span>
+          </td>
+          <td>{{lesson.duration_seconds || 0}}s</td>
+          <td>
+            <button 
+              class="status-badge" 
+              ng-class="lesson.is_sample ? 'status-published' : 'status-draft'" 
+              ng-click="toggleSample(lesson)"
+              style="cursor: pointer; border: none; font-size: 0.75rem;"
+              title="ක්ලික් කර Free Sample හෝ Paid Course ලෙස මාරු කරන්න">
+              {{lesson.is_sample ? '★ Free Sample' : '🔒 Paid Only'}}
+            </button>
+          </td>
+          <td>
+            <button 
+              class="status-badge" 
+              ng-class="lesson.is_published ? 'status-published' : 'status-draft'" 
+              ng-click="togglePublish(lesson)"
+              style="cursor: pointer; border: none;">
+              {{lesson.is_published ? '✓ Published' : 'Draft'}}
+            </button>
+          </td>
+          <td style="text-align: right;">
+            <div style="display: inline-flex; gap: 0.5rem;">
+              <button class="btn btn-outline btn-sm" ng-click="openEditModal(lesson)">සංස්කරණය</button>
+              <button class="btn btn-danger btn-sm" ng-click="deleteLesson(lesson)">ඉවත් කරන්න</button>
+            </div>
+          </td>
+        </tr>
+        <tr ng-if="!loading && lessons.length === 0">
+          <td colspan="7" style="text-align: center; padding: 2.5rem; color: var(--text-muted);">
+            මෙම පාඨමාලාවට තවමත් පාඩම් එක් කර නැත. නව පාඩමක් එක් කරන්න.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Create / Edit Modal -->
+  <div class="modal-overlay" ng-if="showModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 style="font-size: 1.25rem; font-weight: 800; color: var(--secondary);">
+          {{isEditing ? 'පාඩම සංස්කරණය (Edit Lesson)' : 'නව පාඩමක් එක් කිරීම (Add Lesson)'}}
+        </h3>
+        <button style="background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text-muted);" ng-click="closeModal()">&times;</button>
+      </div>
+
+      <form ng-submit="saveLesson()">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label">අදාළ පාඨමාලාව (Course) *</label>
+            <select class="form-input" ng-model="currentLesson.course_id" required>
+              <option ng-repeat="c in courses" value="{{c.id}}">{{c.title}}</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">පාඩමේ මාතෘකාව (Lesson Title) *</label>
+            <input type="text" class="form-input" ng-model="currentLesson.title" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">විස්තරය (Description)</label>
+            <textarea class="form-input" rows="3" ng-model="currentLesson.description"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">වීඩියෝ ගොනු මාර්ගය (Video File Path) *</label>
+            <input type="text" class="form-input" ng-model="currentLesson.video_path" placeholder="/uploads/videos/demo-sample.mp4" required>
+            <small style="color: var(--text-muted); font-size: 0.8rem; margin-top: 0.25rem; display: block;">
+              පෙරනිමි ආදර්ශ වීඩියෝව: <code>/uploads/videos/demo-sample.mp4</code> (හෝ Video Management එකෙන් upload කළ ගොනුවක්)
+            </small>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label class="form-label">අනුපිළිවෙල (Lesson Order) *</label>
+              <input type="number" min="1" class="form-input" ng-model="currentLesson.lesson_order" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">ධාවන කාලය තත්පර වලින් (Duration in Seconds) *</label>
+              <input type="number" min="0" class="form-input" ng-model="currentLesson.duration_seconds" required>
+            </div>
+          </div>
+
+          <div class="form-group" style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: var(--radius-md); padding: 0.75rem 1rem;">
+            <label style="display: flex; align-items: center; gap: 0.6rem; cursor: pointer; font-weight: 700; color: #166534;">
+              <input type="checkbox" ng-model="currentLesson.is_sample" ng-true-value="1" ng-false-value="0">
+              <span>★ නොමිලේ නැරඹිය හැකි ආදර්ශ පාඩමක් (Free Sample Lesson - Course Preview)</span>
+            </label>
+            <small style="color: #15803d; font-size: 0.8rem; margin-top: 0.25rem; display: block;">
+              මෙය සක්‍රිය කළ විට ලියාපදිංචි නොවූ ඕනෑම visitor කෙනෙකුට Course Preview පිටුවෙන් මෙම පාඩම නොමිලේ නැරඹිය හැක.
+            </small>
+          </div>
+
+          <div class="form-group">
+            <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-weight: 600;">
+              <input type="checkbox" ng-model="currentLesson.is_published" ng-true-value="1" ng-false-value="0">
+              සිසුන් සඳහා වහාම ප්‍රකාශයට පත් කරන්න (Publish to Students)
+            </label>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" ng-click="closeModal()">අවලංගු කරන්න</button>
+          <button type="submit" class="btn btn-primary" ng-disabled="saving">
+            {{saving ? 'සුරැකෙමින් පවතී...' : (isEditing ? 'යාවත්කාලීන කරන්න' : 'සුරකින්න')}}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

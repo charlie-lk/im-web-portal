@@ -1,0 +1,109 @@
+<div class="container admin-videos-page">
+  <!-- Header -->
+  <div style="margin-bottom: 2rem;">
+    <h1 style="font-size: 1.85rem; font-weight: 800; color: var(--secondary); margin-bottom: 0.5rem;">
+      වීඩියෝ ගොනු කළමනාකරණය (Video Management)
+    </h1>
+    <p style="color: var(--text-muted); font-size: 0.95rem;">
+      අධ්‍යාපනික වීඩියෝ ගොනු (MP4, WEBM) සර්වරයට Upload කිරීම සහ කළමනාකරණය.
+    </p>
+  </div>
+
+  <!-- Upload Card -->
+  <div class="card" style="margin-bottom: 2rem; border-top: 4px solid var(--primary);">
+    <h2 class="card-title" style="font-size: 1.2rem; margin-bottom: 1rem;">නව වීඩියෝ ගොනුවක් Upload කිරීම</h2>
+    
+    <!-- Upload Destination Selection -->
+    <div style="display: flex; gap: 1.5rem; margin-bottom: 1.25rem; flex-wrap: wrap; background: #f8fafc; padding: 0.75rem 1rem; border-radius: var(--radius-md);">
+      <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-weight: 600;">
+        <input type="radio" ng-model="uploadType" value="course">
+        🔒 Paid Course Video (uploads/videos)
+      </label>
+      <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-weight: 600; color: #0284c7;">
+        <input type="radio" ng-model="uploadType" value="sample">
+        ★ Free Sample Lesson Video (uploads/sample-lessons)
+      </label>
+
+      <div ng-if="uploadType === 'sample'" style="margin-left: auto; display: flex; align-items: center; gap: 0.5rem;">
+        <span style="font-size: 0.85rem; font-weight: 700;">Module Folder:</span>
+        <select class="form-input" style="padding: 0.25rem 0.5rem; font-size: 0.85rem;" ng-model="sampleModule">
+          <option ng-repeat="m in sampleModulesList" value="{{m.slug}}">{{m.name}}</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+      <div style="flex: 1; min-width: 280px;">
+        <input type="file" id="video-file-input" class="form-input" accept="video/mp4,video/webm,video/mkv" onchange="angular.element(this).scope().onFileSelected(this.files)">
+      </div>
+      <button class="btn btn-primary" ng-click="uploadVideo()" ng-disabled="uploading || !selectedFile">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+        <span ng-if="!uploading">Upload {{uploadType === 'sample' ? 'Sample Video' : 'Course Video'}}</span>
+        <span ng-if="uploading">Uploading ({{uploadProgress}}%)...</span>
+      </button>
+    </div>
+
+    <!-- Upload Progress Bar -->
+    <div ng-if="uploading" style="margin-top: 1.25rem;">
+      <div class="progress-track" style="height: 10px;">
+        <div class="progress-bar-fill" ng-style="{'width': uploadProgress + '%'}"></div>
+      </div>
+      <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.4rem; text-align: right;">
+        {{uploadProgress}}% සම්පූර්ණයි
+      </div>
+    </div>
+  </div>
+
+  <!-- Uploaded Videos Table -->
+  <div class="table-responsive">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>ගොනු නාමය (Filename)</th>
+          <th>වර්ගය (Type / Folder)</th>
+          <th>ප්‍රමාණය (Size)</th>
+          <th>සම්බන්ධ කළ පාඩම (Assigned Lesson)</th>
+          <th>දිනය (Date)</th>
+          <th style="text-align: right;">ක්‍රියාමාර්ග (Actions)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr ng-repeat="vid in videos">
+          <td>
+            <div style="font-weight: 700; font-family: monospace; font-size: 0.85rem; color: var(--secondary);">
+              {{vid.filename}}
+            </div>
+            <div style="font-size: 0.75rem; color: var(--text-light);">
+              Path: {{vid.video_path}}
+            </div>
+          </td>
+          <td>
+            <span class="status-badge" ng-class="vid.is_sample ? 'status-published' : 'status-draft'" style="font-size: 0.75rem;">
+              {{vid.is_sample ? '★ Free Sample (' + vid.module_slug + ')' : '🔒 Paid Course Video'}}
+            </span>
+          </td>
+          <td>{{vid.size_mb}} MB</td>
+          <td>
+            <span ng-if="vid.assigned_to" style="font-size: 0.85rem; color: var(--primary); font-weight: 600;">
+              {{vid.assigned_to.title}} ({{vid.assigned_to.course_title}})
+            </span>
+            <span ng-if="!vid.assigned_to" style="font-size: 0.8rem; color: var(--text-muted);">
+              Unassigned
+            </span>
+          </td>
+          <td style="font-size: 0.8rem; color: var(--text-muted);">
+            {{vid.created_at | date:'yyyy-MM-dd HH:mm'}}
+          </td>
+          <td style="text-align: right;">
+            <button class="btn btn-danger btn-sm" ng-click="deleteVideo(vid)">ඉවත් කරන්න</button>
+          </td>
+        </tr>
+        <tr ng-if="!loading && videos.length === 0">
+          <td colspan="5" style="text-align: center; padding: 2.5rem; color: var(--text-muted);">
+            සර්වරයේ කිසිදු වීඩියෝ ගොනුවක් හමු නොවීය.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

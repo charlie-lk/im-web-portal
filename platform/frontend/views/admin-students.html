@@ -1,0 +1,63 @@
+<div class="container admin-students-page">
+  <!-- Header -->
+  <div style="margin-bottom: 2rem;">
+    <h1 style="font-size: 1.85rem; font-weight: 800; color: var(--secondary); margin-bottom: 0.5rem;">
+      ලියාපදිංචි සිසුන් (Registered Students)
+    </h1>
+    <p style="color: var(--text-muted); font-size: 0.95rem;">
+      OTP මගින් ලියාපදිංචි වූ සිසුන්ගේ තොරතුරු සහ ඉගෙනුම් ක්‍රියාකාරකම් සාරාංශය.
+    </p>
+  </div>
+
+  <!-- Search Bar -->
+  <div class="card" style="margin-bottom: 1.5rem; padding: 1rem 1.25rem;">
+    <input type="text" class="form-input" ng-model="searchQuery" ng-change="onSearch()" placeholder="ශිෂ්‍ය නම හෝ Phone Number අනුව සොයන්න...">
+  </div>
+
+  <!-- Students Table -->
+  <div class="table-responsive">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>ශිෂ්‍ය නම (Full Name)</th>
+          <th>Phone Number</th>
+          <th>තහවුරු කිරීම (Status)</th>
+          <th>නැරඹූ පාඩම්</th>
+          <th>සම්පූර්ණ කළ පාඩම්</th>
+          <th>ලියාපදිංචි දිනය</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr ng-repeat="student in students">
+          <td>
+            <div style="font-weight: 700; color: var(--secondary);">{{student.name}}</div>
+          </td>
+          <td>
+            <span style="font-family: monospace; font-size: 0.9rem; font-weight: 600;">
+              {{student.phone_number}}
+            </span>
+          </td>
+          <td>
+            <span class="status-badge" ng-class="student.phone_verified ? 'status-published' : 'status-draft'">
+              {{student.phone_verified ? '✓ Phone Verified' : 'Unverified'}}
+            </span>
+          </td>
+          <td>
+            <strong>{{student.lessons_watched || 0}}</strong> Lessons
+          </td>
+          <td>
+            <strong style="color: var(--success);">{{student.lessons_completed || 0}}</strong> Completed
+          </td>
+          <td style="font-size: 0.85rem; color: var(--text-muted);">
+            {{student.created_at | date:'yyyy-MM-dd HH:mm'}}
+          </td>
+        </tr>
+        <tr ng-if="!loading && students.length === 0">
+          <td colspan="6" style="text-align: center; padding: 2.5rem; color: var(--text-muted);">
+            ලියාපදිංචි සිසුන් කිසිවක් හමු නොවීය.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

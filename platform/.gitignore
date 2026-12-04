@@ -1,0 +1,7 @@
+node_modules/
+.env
+*.log
+.DS_Store
+Thumbs.db
+backend/uploads/videos/*.mp4
+!backend/uploads/videos/sample-demo.mp4

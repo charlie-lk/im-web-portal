@@ -1,0 +1,62 @@
+<div class="container watch-history-page">
+  <div style="margin-bottom: 2rem;">
+    <h1 style="font-size: 2rem; font-weight: 800; color: var(--secondary); margin-bottom: 0.5rem;">
+      නැරඹූ ඉතිහාසය (Watch History)
+    </h1>
+    <p style="color: var(--text-muted); font-size: 1rem;">
+      ඔබ මෙතෙක් නැරඹූ සියලුම අධ්‍යාපනික වීඩියෝ පාඩම් සහ ඉගෙනුම් ප්‍රගතිය.
+    </p>
+  </div>
+
+  <div ng-if="loading" style="text-align: center; padding: 4rem 0;">
+    <p style="color: var(--text-muted); font-size: 1.1rem;">ඉතිහාස දත්ත ලබා ගනිමින් පවතී...</p>
+  </div>
+
+  <!-- Empty State -->
+  <div class="card" ng-if="!loading && history.length === 0" style="text-align: center; padding: 3.5rem 1.5rem;">
+    <div style="width: 3.5rem; height: 3.5rem; background: var(--bg-body); color: var(--text-muted); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+    </div>
+    <h3 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 0.5rem;">නැරඹූ ඉතිහාසයක් හමු නොවීය</h3>
+    <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem;">
+      ඔබ තවමත් කිසිදු පාඩමක් නරඹා නැත. පාඨමාලා පිටුවට පිවිස ඉගෙනීම ආරම්භ කරන්න.
+    </p>
+    <a href="#!/courses" class="btn btn-primary">Courses වෙත යන්න</a>
+  </div>
+
+  <!-- History List -->
+  <div style="display: flex; flex-direction: column; gap: 1rem;" ng-if="!loading && history.length > 0">
+    <div class="continue-card" ng-repeat="item in history">
+      <div class="continue-thumb-wrap">
+        <img ng-src="{{item.thumbnail_path || '/uploads/thumbnails/ict.svg'}}" alt="{{item.course_title}}" class="continue-thumb">
+        <a href="#!/lessons/{{item.lesson_id}}" class="continue-play-overlay">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+        </a>
+      </div>
+      <div class="continue-info">
+        <div class="continue-course-name">{{item.course_title}}</div>
+        <div class="continue-lesson-title">{{item.lesson_title}}</div>
+        
+        <div class="progress-track" style="max-width: 450px;">
+          <div class="progress-bar-fill" ng-class="{'completed': item.completed}" ng-style="{'width': calculatePercentage(item.last_position_seconds, item.duration_seconds) + '%'}"></div>
+        </div>
+        
+        <div class="progress-label" style="max-width: 450px;">
+          <span>{{calculatePercentage(item.last_position_seconds, item.duration_seconds)}}% නැරඹුවා</span>
+          <span ng-if="item.completed" style="color: var(--success); font-weight: 700;">✓ සම්පූර්ණයි (Completed)</span>
+          <span ng-if="!item.completed">{{formatDuration(item.last_position_seconds)}} / {{formatDuration(item.duration_seconds)}}</span>
+        </div>
+
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 0.75rem; flex-wrap: wrap; gap: 0.5rem;">
+          <span style="font-size: 0.8rem; color: var(--text-light);">
+            අවසන් වරට නැරඹුවේ: {{item.last_watched_at | date:'yyyy-MM-dd HH:mm'}}
+          </span>
+          <a href="#!/lessons/{{item.lesson_id}}" class="btn btn-primary btn-sm">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+            නැවත නරඹන්න (Resume)
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

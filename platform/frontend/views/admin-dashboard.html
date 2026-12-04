@@ -1,0 +1,137 @@
+<div class="container admin-dashboard-page">
+  <!-- Admin Header -->
+  <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+    <div>
+      <div style="display: inline-flex; align-items: center; gap: 0.4rem; background: #f5f3ff; color: #7c3aed; padding: 0.2rem 0.6rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; margin-bottom: 0.35rem;">
+        🛡️ Administrator Control Center
+      </div>
+      <h1 style="font-size: 2rem; font-weight: 800; color: var(--secondary);">
+        Admin Dashboard
+      </h1>
+      <p style="color: var(--text-muted); font-size: 1rem;">
+        ශිෂ්‍යයන්, පාඨමාලා, පාඩම් සහ වීඩියෝ ගොනු කළමනාකරණ කවුළුව.
+      </p>
+    </div>
+
+    <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+      <a href="#!/admin/courses" class="btn btn-primary btn-sm">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        නව Course එකක්
+      </a>
+      <a href="#!/admin/videos" class="btn btn-outline btn-sm">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+        Upload Video
+      </a>
+    </div>
+  </div>
+
+  <!-- Database Statistics Cards -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon blue">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+      </div>
+      <div>
+        <div class="stat-number">{{stats.totalStudents || 0}}</div>
+        <div class="stat-label">ලියාපදිංචි සිසුන් (Students)</div>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon purple">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+      </div>
+      <div>
+        <div class="stat-number">{{stats.totalCourses || 0}}</div>
+        <div class="stat-label">සම්පූර්ණ පාඨමාලා (Courses)</div>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon green">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+      </div>
+      <div>
+        <div class="stat-number">{{stats.totalLessons || 0}}</div>
+        <div class="stat-label">වීඩියෝ පාඩම් (Video Lessons)</div>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon amber">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"></path><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+      </div>
+      <div>
+        <div class="stat-number">{{stats.totalVideos || 0}}</div>
+        <div class="stat-label">Uploaded Videos (Files)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Activity Tables (2 columns on desktop) -->
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 1.5rem;">
+    <!-- Recent Students Table -->
+    <div class="card" style="padding: 1.25rem;">
+      <div class="card-header">
+        <h2 class="card-title" style="font-size: 1.15rem;">නවතම ලියාපදිංචි සිසුන්</h2>
+        <a href="#!/admin/students" style="font-size: 0.85rem; font-weight: 700;">සියල්ල &rarr;</a>
+      </div>
+
+      <div class="table-responsive" style="border: none; box-shadow: none;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ශිෂ්‍ය නම</th>
+              <th>Phone Number</th>
+              <th>දිනය</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="student in recentStudents">
+              <td><strong>{{student.name}}</strong></td>
+              <td>{{student.phone_number}}</td>
+              <td style="font-size: 0.8rem; color: var(--text-muted);">{{student.created_at | date:'yyyy-MM-dd'}}</td>
+            </tr>
+            <tr ng-if="recentStudents.length === 0">
+              <td colspan="3" style="text-align: center; color: var(--text-muted);">සිසුන් හමු නොවීය.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Recent Courses Table -->
+    <div class="card" style="padding: 1.25rem;">
+      <div class="card-header">
+        <h2 class="card-title" style="font-size: 1.15rem;">නවතම පාඨමාලා</h2>
+        <a href="#!/admin/courses" style="font-size: 0.85rem; font-weight: 700;">කළමනාකරණය &rarr;</a>
+      </div>
+
+      <div class="table-responsive" style="border: none; box-shadow: none;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>පාඨමාලා නාමය</th>
+              <th>ප්‍රවර්ගය</th>
+              <th>තත්වය</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="course in recentCourses">
+              <td><strong>{{course.title}}</strong></td>
+              <td><span style="font-size: 0.8rem; background: var(--bg-body); padding: 0.2rem 0.5rem; border-radius: var(--radius-sm);">{{course.category}}</span></td>
+              <td>
+                <span class="status-badge" ng-class="course.is_published ? 'status-published' : 'status-draft'">
+                  {{course.is_published ? 'Published' : 'Draft'}}
+                </span>
+              </td>
+            </tr>
+            <tr ng-if="recentCourses.length === 0">
+              <td colspan="3" style="text-align: center; color: var(--text-muted);">පාඨමාලා හමු නොවීය.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

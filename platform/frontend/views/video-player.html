@@ -1,0 +1,111 @@
+<div class="container video-player-page">
+  <!-- Back to Course Navigation -->
+  <div style="margin-bottom: 1.25rem;">
+    <a href="#!/courses/{{lesson.course_id}}" style="display: inline-flex; align-items: center; gap: 0.4rem; color: var(--text-muted); font-weight: 600; font-size: 0.95rem;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+      {{lesson.course_title || 'Course වෙත යන්න'}}
+    </a>
+  </div>
+
+  <div class="player-page-grid">
+    <!-- Main Player Area -->
+    <div class="player-main">
+      <!-- Resumed notice banner -->
+      <div ng-if="resumedPositionNotice" style="background: #1e3a8a; color: #ffffff; padding: 0.65rem 1rem; border-radius: var(--radius-md); font-size: 0.85rem; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; animation: slideIn 0.3s ease;">
+        <span>⏱️ ඔබ පෙර නැවතුණු තැන සිට වීඩියෝව ස්වයංක්‍රීයව ආරම්භ කරන ලදි (Resumed from saved position).</span>
+      </div>
+
+      <!-- 16:9 Video Player Container -->
+      <div class="video-player-container">
+        <video 
+          id="edu-video-player" 
+          class="video-element" 
+          controls 
+          controlsList="nodownload" 
+          preload="metadata" 
+          ng-src="{{videoStreamUrl}}">
+          ඔබගේ Web Browser එක HTML5 Video වාදනය සඳහා සහය නොදක්වයි.
+        </video>
+      </div>
+
+      <!-- Playback Navigation Controls (Previous & Next Lesson) -->
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; gap: 1rem;">
+        <button 
+          class="btn btn-outline btn-sm" 
+          ng-click="goToLesson(getPrevLesson())" 
+          ng-disabled="!getPrevLesson()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          පෙර පාඩම (Previous)
+        </button>
+
+        <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;">
+          පාඩම {{lesson.lesson_order}} / {{playlist.length}}
+        </span>
+
+        <button 
+          class="btn btn-primary btn-sm" 
+          ng-click="goToLesson(getNextLesson())" 
+          ng-disabled="!getNextLesson()">
+          මීළඟ පාඩම (Next)
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </div>
+
+      <!-- Lesson Details Card -->
+      <div class="player-details-card">
+        <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+          <span class="role-tag" style="background: var(--primary);">{{lesson.course_category || 'Education'}}</span>
+          <span ng-if="userProgress.completed" style="background: #ecfdf5; color: #059669; font-size: 0.75rem; font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 9999px;">
+            ✓ සම්පූර්ණයි (Completed)
+          </span>
+        </div>
+        <h1 style="font-size: 1.5rem; font-weight: 800; color: var(--secondary); margin-bottom: 0.75rem;">
+          {{lesson.title}}
+        </h1>
+        <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;" ng-if="lesson.description">
+          {{lesson.description}}
+        </p>
+
+        <div style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; font-size: 0.85rem; color: var(--text-light);">
+          <span>ධාවන කාලය: {{formatDuration(lesson.duration_seconds)}}</span>
+          <span style="color: var(--text-muted);">ස්වයංක්‍රීය ප්‍රගති සුරැකුම සක්‍රියයි (Autosave Active)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sibling Lessons Playlist Sidebar Card (Within page layout, NOT permanent sidebar) -->
+    <div class="playlist-card">
+      <div class="playlist-header">
+        <div style="font-size: 1rem; font-weight: 800; color: var(--secondary);">පාඨමාලා අන්තර්ගතය</div>
+        <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: normal; margin-top: 0.2rem;">
+          {{lesson.course_title}}
+        </div>
+      </div>
+
+      <ul class="playlist-items">
+        <li 
+          class="playlist-item" 
+          ng-repeat="item in playlist" 
+          ng-class="{'active': item.id == lesson.id}" 
+          ng-click="goToLesson(item)">
+          
+          <div style="flex-shrink: 0;">
+            <svg ng-if="item.id == lesson.id" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="color: var(--primary);"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+            <span ng-if="item.id != lesson.id" style="font-size: 0.8rem; font-weight: 700; color: var(--text-light); width: 18px; display: inline-block; text-align: center;">
+              {{item.lesson_order}}
+            </span>
+          </div>
+
+          <div style="flex: 1; min-width: 0;">
+            <div style="font-size: 0.9rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+              {{item.title}}
+            </div>
+            <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.15rem;">
+              ⏱️ {{formatDuration(item.duration_seconds)}}
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>

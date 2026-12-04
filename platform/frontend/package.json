@@ -1,0 +1,12 @@
+{
+  "name": "sinhala-educational-streaming-frontend",
+  "version": "1.0.0",
+  "description": "AngularJS 1.x Frontend for Sinhala Educational Video Streaming Platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

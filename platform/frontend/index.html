@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="si" ng-app="eduStreamApp">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduStream Sinhala — Premium Educational Video Streaming Platform</title>
+  
+  <!-- Favicon icon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body ng-controller="NavbarController">
+
+  <!-- ============================================================
+       Top Navigation Bar (NO SIDEBAR)
+       ============================================================ -->
+  <header class="navbar">
+    <div class="container nav-container">
+      
+      <!-- Brand Logo -->
+      <a href="#!/" class="nav-brand" ng-click="closeMobileMenu()">
+        <div class="brand-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">EduStream</span>
+          <span class="brand-subtitle">ගුරුගෙදර Video Platform</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links: Student / Public Mode -->
+      <nav class="nav-menu" ng-if="!currentUser || currentUser.role !== 'admin'">
+        <a href="#!/" class="nav-link" ng-class="{'active': isActive('/')}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+          Home
+        </a>
+        <a href="#!/courses" class="nav-link" ng-class="{'active': isActive('/courses')}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          Courses
+        </a>
+        
+        <span ng-if="currentUser && currentUser.role === 'student'" style="display: flex; gap: 0.5rem;">
+          <a href="#!/student/dashboard" class="nav-link" ng-class="{'active': isActive('/student/dashboard')}">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+            My Learning
+          </a>
+          <a href="#!/history" class="nav-link" ng-class="{'active': isActive('/history')}">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            Watch History
+          </a>
+          <a href="#!/profile" class="nav-link" ng-class="{'active': isActive('/profile')}">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            Profile
+          </a>
+        </span>
+      </nav>
+
+      <!-- Desktop Navigation Links: Admin Mode -->
+      <nav class="nav-menu" ng-if="currentUser && currentUser.role === 'admin'">
+        <a href="#!/admin/dashboard" class="nav-link" ng-class="{'active': isActive('/admin/dashboard')}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+          Dashboard
+        </a>
+        <a href="#!/admin/courses" class="nav-link" ng-class="{'active': isActive('/admin/courses')}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+          Courses
+        </a>
+        <a href="#!/admin/lessons" class="nav-link" ng-class="{'active': isActive('/admin/lessons')}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          Lessons
+        </a>
+        <a href="#!/admin/videos" class="nav-link" ng-class="{'active': isActive('/admin/videos')}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"></path><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+          Videos
+        </a>
+        <a href="#!/admin/students" class="nav-link" ng-class="{'active': isActive('/admin/students')}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          Students
+        </a>
+      </nav>
+
+      <!-- Desktop Auth Actions -->
+      <div class="nav-actions">
+        <!-- Logged Out -->
+        <span ng-if="!currentUser" style="display: flex; gap: 0.5rem; align-items: center;">
+          <a href="#!/student/login" class="btn btn-outline btn-sm">Sign In</a>
+          <a href="#!/student/register" class="btn btn-primary btn-sm">Sign Up</a>
+        </span>
+
+        <!-- Logged In -->
+        <span ng-if="currentUser" style="display: flex; gap: 0.75rem; align-items: center;">
+          <div class="user-badge">
+            <span class="role-tag" ng-class="{'admin': currentUser.role === 'admin'}">{{currentUser.role}}</span>
+            <span>{{currentUser.name}}</span>
+          </div>
+          <button class="btn btn-outline btn-sm" ng-click="logout()" title="ගිණුමෙන් ඉවත් වන්න">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+            Sign Out
+          </button>
+        </span>
+
+        <!-- Mobile Hamburger Button -->
+        <button class="hamburger-btn" ng-click="toggleMobileMenu()" aria-label="Toggle navigation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ============================================================
+       Mobile Menu Drawer
+       ============================================================ -->
+  <div class="mobile-drawer" ng-class="{'open': isMobileMenuOpen}">
+    <!-- Student / Public Links -->
+    <div ng-if="!currentUser || currentUser.role !== 'admin'" style="display: flex; flex-direction: column; gap: 0.25rem;">
+      <a href="#!/" class="mobile-nav-link" ng-class="{'active': isActive('/')}" ng-click="closeMobileMenu()">Home</a>
+      <a href="#!/courses" class="mobile-nav-link" ng-class="{'active': isActive('/courses')}" ng-click="closeMobileMenu()">Courses</a>
+      
+      <span ng-if="currentUser && currentUser.role === 'student'" style="display: flex; flex-direction: column; gap: 0.25rem;">
+        <a href="#!/student/dashboard" class="mobile-nav-link" ng-class="{'active': isActive('/student/dashboard')}" ng-click="closeMobileMenu()">My Learning</a>
+        <a href="#!/history" class="mobile-nav-link" ng-class="{'active': isActive('/history')}" ng-click="closeMobileMenu()">Watch History</a>
+        <a href="#!/profile" class="mobile-nav-link" ng-class="{'active': isActive('/profile')}" ng-click="closeMobileMenu()">Profile</a>
+      </span>
+    </div>
+
+    <!-- Admin Links -->
+    <div ng-if="currentUser && currentUser.role === 'admin'" style="display: flex; flex-direction: column; gap: 0.25rem;">
+      <a href="#!/admin/dashboard" class="mobile-nav-link" ng-class="{'active': isActive('/admin/dashboard')}" ng-click="closeMobileMenu()">Admin Dashboard</a>
+      <a href="#!/admin/courses" class="mobile-nav-link" ng-class="{'active': isActive('/admin/courses')}" ng-click="closeMobileMenu()">Manage Courses</a>
+      <a href="#!/admin/lessons" class="mobile-nav-link" ng-class="{'active': isActive('/admin/lessons')}" ng-click="closeMobileMenu()">Manage Lessons</a>
+      <a href="#!/admin/videos" class="mobile-nav-link" ng-class="{'active': isActive('/admin/videos')}" ng-click="closeMobileMenu()">Video Management</a>
+      <a href="#!/admin/students" class="mobile-nav-link" ng-class="{'active': isActive('/admin/students')}" ng-click="closeMobileMenu()">Registered Students</a>
+    </div>
+
+    <!-- Mobile Auth Actions -->
+    <div style="border-top: 1px solid var(--border); padding-top: 1rem; margin-top: 0.5rem; display: flex; flex-direction: column; gap: 0.5rem;">
+      <span ng-if="!currentUser" style="display: flex; flex-direction: column; gap: 0.5rem;">
+        <a href="#!/student/login" class="btn btn-outline btn-block" ng-click="closeMobileMenu()">Sign In</a>
+        <a href="#!/student/register" class="btn btn-primary btn-block" ng-click="closeMobileMenu()">Sign Up</a>
+        <a href="#!/admin/login" class="btn btn-outline btn-block" style="font-size: 0.85rem;" ng-click="closeMobileMenu()">Admin Login</a>
+      </span>
+
+      <span ng-if="currentUser" style="display: flex; flex-direction: column; gap: 0.5rem;">
+        <div style="font-size: 0.9rem; font-weight: 700; color: var(--secondary); padding: 0 0.5rem;">
+          {{currentUser.name}} ({{currentUser.role}})
+        </div>
+        <button class="btn btn-outline btn-block" ng-click="logout()">Sign Out</button>
+      </span>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       Main AngularJS Routed Content View
+       ============================================================ -->
+  <main class="main-content">
+    <div ng-view></div>
+  </main>
+
+  <!-- ============================================================
+       Toast Notifications Container
+       ============================================================ -->
+  <div class="toast-container">
+    <div ng-repeat="toast in toasts" class="toast" ng-class="'toast-' + toast.type">
+      <span ng-if="toast.type === 'success'">✓</span>
+      <span ng-if="toast.type === 'error'">✕</span>
+      <span ng-if="toast.type === 'info'">ℹ</span>
+      <span>{{toast.message}}</span>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       Footer Section (Matches Reference Screenshot Structure)
+       ============================================================ -->
+  <footer class="footer-v2">
+    <div class="container">
+      <div class="footer-v2-grid">
+        
+        <!-- Column 1: Brand & Description & Cohort Badges -->
+        <div>
+          <div class="footer-v2-brand">
+            <span style="font-size: 1.5rem;">🎓</span>
+            <span>EduStream AI Academy</span>
+          </div>
+          <p class="footer-v2-desc">
+            Empowering Sri Lankan learners with production-ready AI tooling, real-world automations, and modern workflow optimization.
+          </p>
+          <div class="footer-badge-chips">
+            <span class="footer-badge-chip">Live Platform: 2026</span>
+            <span class="footer-badge-chip">Sinhala &amp; English</span>
+          </div>
+        </div>
+
+        <!-- Column 2: Navigation Links -->
+        <div>
+          <div class="footer-v2-col-title">Navigation</div>
+          <ul class="footer-v2-nav-list">
+            <li><a href="#!/">Home (මුල් පිටුව)</a></li>
+            <li><a href="#!/courses">Courses (පාඨමාලා)</a></li>
+            <li><a href="#!/student/dashboard">My Dashboard (මගේ ඉගෙනුම)</a></li>
+            <li><a href="#!/history">Watch History (නැරඹූ ඉතිහාසය)</a></li>
+            <li><a href="#!/student/login">Student Sign In (පිවිසුම)</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Contact Info with Icons -->
+        <div>
+          <div class="footer-v2-col-title">Contact Info</div>
+          <div class="footer-v2-contact-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+            <span>+94 77 123 4567</span>
+          </div>
+          <div class="footer-v2-contact-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+            <span>support@edustream.lk</span>
+          </div>
+          <div class="footer-v2-contact-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            <span>Colombo, Sri Lanka</span>
+          </div>
+          <div style="margin-top: 1rem;">
+            <a href="#!/admin/login" style="font-size: 0.8rem; color: #94a3b8; text-decoration: none;">Admin Access Portal &rarr;</a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="footer-v2-bottom">
+        <div>
+          &copy; 2026 EduStream AI Academy. All rights reserved.
+        </div>
+        <div>
+          Architected for modern individual &amp; student workflows.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts: AngularJS 1.x Local & Fallback -->
+  <script src="assets/js/angular.min.js"></script>
+  <script src="assets/js/angular-route.min.js"></script>
+
+  <!-- App Core -->
+  <script src="js/app.js"></script>
+  <script src="js/routes.js"></script>
+
+  <!-- Services -->
+  <script src="js/services/notifyService.js"></script>
+  <script src="js/services/authService.js"></script>
+  <script src="js/services/courseService.js"></script>
+  <script src="js/services/watchService.js"></script>
+  <script src="js/services/adminService.js"></script>
+
+  <!-- Controllers -->
+  <script src="js/controllers/NavbarController.js"></script>
+  <script src="js/controllers/HomeController.js"></script>
+  <script src="js/controllers/StudentAuthController.js"></script>
+  <script src="js/controllers/StudentDashboardController.js"></script>
+  <script src="js/controllers/CoursesController.js"></script>
+  <script src="js/controllers/CourseDetailController.js"></script>
+  <script src="js/controllers/VideoPlayerController.js"></script>
+  <script src="js/controllers/WatchHistoryController.js"></script>
+  <script src="js/controllers/ProfileController.js"></script>
+  <script src="js/controllers/AdminAuthController.js"></script>
+  <script src="js/controllers/AdminDashboardController.js"></script>
+  <script src="js/controllers/AdminCoursesController.js"></script>
+  <script src="js/controllers/AdminLessonsController.js"></script>
+  <script src="js/controllers/AdminVideosController.js"></script>
+  <script src="js/controllers/AdminStudentsController.js"></script>
+
+</body>
+</html>

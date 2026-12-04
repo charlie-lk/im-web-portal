@@ -1,0 +1,83 @@
+<div class="auth-wrapper">
+  <div class="auth-card">
+    <div class="auth-header">
+      <div style="width: 3rem; height: 3rem; background: var(--primary-light); color: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" y1="12" x2="3" y2="12"></line></svg>
+      </div>
+      <h1>ගිණුමට පිවිසෙන්න (Student Login)</h1>
+      <p ng-if="step === 1">ඔබගේ ලියාපදිංචි Phone Number එක ඇතුළත් කරන්න</p>
+      <p ng-if="step === 2">අංක <strong>{{formData.phone}}</strong> වෙත එවූ OTP එක ඇතුළත් කරන්න</p>
+    </div>
+
+    <!-- Step 1: Phone -->
+    <form ng-if="step === 1" ng-submit="submitDetails()">
+      <div class="form-group">
+        <label class="form-label">Phone Number *</label>
+        <input type="tel" class="form-input" ng-model="formData.phone" placeholder="07XXXXXXXX හෝ +947XXXXXXXX" required autofocus>
+        <small style="color: var(--text-muted); font-size: 0.8rem; margin-top: 0.3rem; display: block;">
+          ලියාපදිංචි වූ ශ්‍රී ලංකා ජංගම දුරකථන අංකය ඇතුළත් කරන්න.
+        </small>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block btn-lg" ng-disabled="loading" style="margin-top: 1.5rem;">
+        <span ng-if="!loading">OTP කේතය ලබාගන්න (Send OTP)</span>
+        <span ng-if="loading">කරුණාකර රැඳී සිටින්න...</span>
+      </button>
+
+      <div style="text-align: center; margin-top: 1.5rem; font-size: 0.95rem; color: var(--text-muted);">
+        තවමත් ගිණුමක් නැද්ද? <a href="#!/student/register" style="font-weight: 700;">දැන්ම Sign Up වන්න</a>
+      </div>
+    </form>
+
+    <!-- Step 2: 6-digit OTP verification -->
+    <form ng-if="step === 2" ng-submit="verifyOTP()">
+      <div style="background: var(--primary-light); padding: 0.75rem 1rem; border-radius: var(--radius-md); font-size: 0.85rem; color: var(--primary-dark); margin-bottom: 1rem;">
+        💡 <strong>Development Test Note:</strong> Terminal / Backend console එකෙන් ජනනය වූ 6-digit OTP එක බලා මෙහි ඇතුළත් කරන්න.
+      </div>
+
+      <div ng-if="errorMessage" style="background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; padding: 0.75rem 1rem; border-radius: var(--radius-md); font-size: 0.9rem; margin-bottom: 1rem; text-align: center; font-weight: 600;">
+        ⚠️ {{errorMessage}}
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+        <label class="form-label" style="margin-bottom: 0;">ඉලක්කම් 6 කින් යුත් OTP එක (Enter 6-Digit OTP) *</label>
+        <span ng-if="!otpExpired && !otpInvalidated" style="font-size: 0.825rem; font-weight: 600; color: #2563eb;">
+          ⏳ වලංගු කාලය: තත්පර {{otpExpireTimer}}
+        </span>
+        <span ng-if="otpExpired" style="font-size: 0.825rem; font-weight: 700; color: #dc2626;">
+          ⚠️ OTP කල් ඉකුත් විය
+        </span>
+        <span ng-if="otpInvalidated && !otpExpired" style="font-size: 0.825rem; font-weight: 700; color: #dc2626;">
+          ⚠️ OTP අවලංගු විය
+        </span>
+      </div>
+      
+      <div class="otp-box-group">
+        <input type="text" id="otp-box-0" class="otp-input" maxlength="1" ng-model="otpDigits[0]" ng-change="onOtpInput(0, $event)" ng-keydown="onOtpKeyDown(0, $event)" ng-disabled="otpInvalidated || otpExpired" required>
+        <input type="text" id="otp-box-1" class="otp-input" maxlength="1" ng-model="otpDigits[1]" ng-change="onOtpInput(1, $event)" ng-keydown="onOtpKeyDown(1, $event)" ng-disabled="otpInvalidated || otpExpired" required>
+        <input type="text" id="otp-box-2" class="otp-input" maxlength="1" ng-model="otpDigits[2]" ng-change="onOtpInput(2, $event)" ng-keydown="onOtpKeyDown(2, $event)" ng-disabled="otpInvalidated || otpExpired" required>
+        <input type="text" id="otp-box-3" class="otp-input" maxlength="1" ng-model="otpDigits[3]" ng-change="onOtpInput(3, $event)" ng-keydown="onOtpKeyDown(3, $event)" ng-disabled="otpInvalidated || otpExpired" required>
+        <input type="text" id="otp-box-4" class="otp-input" maxlength="1" ng-model="otpDigits[4]" ng-change="onOtpInput(4, $event)" ng-keydown="onOtpKeyDown(4, $event)" ng-disabled="otpInvalidated || otpExpired" required>
+        <input type="text" id="otp-box-5" class="otp-input" maxlength="1" ng-model="otpDigits[5]" ng-change="onOtpInput(5, $event)" ng-keydown="onOtpKeyDown(5, $event)" ng-disabled="otpInvalidated || otpExpired" required>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block btn-lg" ng-disabled="loading || otpInvalidated || otpExpired">
+        <span ng-if="!loading">තහවුරු කර පිවිසෙන්න (Verify &amp; Login)</span>
+        <span ng-if="loading">සත්‍යාපනය වෙමින් පවතී...</span>
+      </button>
+
+      <div class="resend-box">
+        <span ng-if="resendTimer > 0">නැවත OTP ලබා ගැනීමට තත්පර <strong>{{resendTimer}}</strong> ක් රැඳී සිටින්න.</span>
+        <a href="" ng-if="resendTimer === 0" ng-click="resendOTP()" style="font-weight: 700; color: var(--primary);">
+          නැවත OTP එකක් එවන්න (Resend OTP)
+        </a>
+      </div>
+
+      <div style="text-align: center; margin-top: 1.25rem;">
+        <a href="" ng-click="backToStep1()" style="font-size: 0.9rem; color: var(--text-muted);">
+          &larr; Phone Number එක වෙනස් කරන්න
+        </a>
+      </div>
+    </form>
+  </div>
+</div>

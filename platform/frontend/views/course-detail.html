@@ -1,0 +1,101 @@
+<div class="container course-detail-page">
+  <div ng-if="loading" style="text-align: center; padding: 4rem 0;">
+    <p style="color: var(--text-muted); font-size: 1.1rem;">පාඨමාලා විස්තර පූරණය වෙමින් පවතී...</p>
+  </div>
+
+  <div ng-if="!loading && course">
+    <!-- Back to Courses -->
+    <div style="margin-bottom: 1.5rem;">
+      <a href="#!/courses" style="display: inline-flex; align-items: center; gap: 0.4rem; color: var(--text-muted); font-weight: 600; font-size: 0.95rem;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        නැවත සියලුම පාඨමාලා වෙත (Back to Courses)
+      </a>
+    </div>
+
+    <!-- Course Overview Card -->
+    <div class="card" style="margin-bottom: 2.5rem; overflow: hidden; padding: 0;">
+      <div style="display: grid; grid-template-columns: 360px 1fr; gap: 0;" class="course-header-grid">
+        <div style="position: relative; background: #0f172a; min-height: 220px;">
+          <img ng-src="{{course.thumbnail_path || '/uploads/thumbnails/ict.svg'}}" alt="{{course.title}}" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <div style="padding: 2rem; display: flex; flex-direction: column; justify-content: center;">
+          <div style="margin-bottom: 0.5rem;">
+            <span class="role-tag" style="background: var(--primary); font-size: 0.75rem; padding: 0.25rem 0.65rem;">
+              {{course.category}}
+            </span>
+          </div>
+          <h1 style="font-size: 1.75rem; font-weight: 800; color: var(--secondary); margin-bottom: 0.75rem;">
+            {{course.title}}
+          </h1>
+          <p style="color: var(--text-muted); font-size: 1rem; line-height: 1.6; margin-bottom: 1.5rem;">
+            {{course.description}}
+          </p>
+
+          <div style="display: flex; gap: 1.5rem; flex-wrap: wrap; font-size: 0.9rem; color: var(--text-muted);">
+            <div style="display: flex; align-items: center; gap: 0.4rem;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              <strong>{{lessons.length}}</strong> Lessons
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.4rem;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              Course Updated
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <style>
+      @media (max-width: 768px) {
+        .course-header-grid {
+          grid-template-columns: 1fr !important;
+        }
+      }
+    </style>
+
+    <!-- Lessons List Section -->
+    <div>
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem;">
+        <h2 style="font-size: 1.4rem; font-weight: 800; color: var(--secondary);">පාඩම් මාලාව (Lesson Curriculum)</h2>
+        <span style="font-size: 0.9rem; color: var(--text-muted); font-weight: 600;">{{lessons.length}} Lessons Available</span>
+      </div>
+
+      <div class="card" ng-if="lessons.length === 0" style="text-align: center; padding: 3rem 1.5rem;">
+        <p style="color: var(--text-muted); font-size: 1.05rem;">මෙම පාඨමාලාවට තවමත් Video Lessons එකතු කර නැත.</p>
+      </div>
+
+      <div class="card" ng-if="lessons.length > 0" style="padding: 0; overflow: hidden;">
+        <div ng-repeat="lesson in lessons" style="display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--border); gap: 1rem; flex-wrap: wrap;">
+          <div style="display: flex; align-items: flex-start; gap: 1rem; flex: 1; min-width: 250px;">
+            <div style="width: 2.25rem; height: 2.25rem; background: var(--bg-body); border: 1px solid var(--border); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--primary); font-size: 0.95rem; flex-shrink: 0;">
+              {{lesson.lesson_order}}
+            </div>
+            <div>
+              <h3 style="font-size: 1.05rem; font-weight: 700; color: var(--secondary); margin-bottom: 0.25rem;">
+                {{lesson.title}}
+              </h3>
+              <p style="font-size: 0.875rem; color: var(--text-muted); line-height: 1.4;" ng-if="lesson.description">
+                {{lesson.description}}
+              </p>
+              <div style="display: flex; align-items: center; gap: 0.75rem; margin-top: 0.4rem; font-size: 0.8rem; color: var(--text-light);">
+                <span>⏱️ {{formatDuration(lesson.duration_seconds)}}</span>
+                <span ng-if="lesson.completed" style="color: var(--success); font-weight: 700;">✓ සම්පූර්ණයි (Completed)</span>
+                <span ng-if="!lesson.completed && lesson.last_position_seconds > 0" style="color: var(--primary); font-weight: 600;">
+                  ▶ නරඹමින් පවතී ({{formatDuration(lesson.last_position_seconds)}})
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <a href="#!/lessons/{{lesson.id}}" class="btn btn-primary btn-sm">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              <span ng-if="lesson.last_position_seconds > 0">නැවත නරඹන්න (Resume)</span>
+              <span ng-if="!lesson.last_position_seconds || lesson.last_position_seconds === 0">නරඹන්න (Watch)</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
