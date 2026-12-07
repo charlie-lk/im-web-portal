@@ -182,6 +182,23 @@
 
     
     gsap.utils.toArray('.tm-gsap-animate-circle').forEach((el, index) => {
+        // Work-process shape: gencyo-client-html-v2 එකේ animation එකමයි
+        if (el.closest('.work-process-thumb')) {
+            gsap.timeline({
+                scrollTrigger: {
+                    trigger: el,
+                    scrub: 1,
+                    start: "top 100%",
+                    end: "top -50%",
+                    toggleActions: "play none none reverse",
+                    markers: false
+                }
+            })
+            .set(el, {transformOrigin: 'center center'})
+            .fromTo(el, { rotate: 0}, { rotate: 180, duration: 2, immediateRender: false});
+            return;
+        }
+
         let arspin = gsap.timeline({
             scrollTrigger: {
                 trigger: el.dataset.trigger || el,

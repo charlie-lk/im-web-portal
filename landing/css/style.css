@@ -8294,7 +8294,10 @@ Section Title
   position: relative;
   overflow: hidden;
   z-index: 99;
-  min-height: 450px;
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  aspect-ratio: 16 / 9;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -9941,6 +9944,7 @@ Section Title
 
 .work-process-content-1 .work-process-thumb {
   margin-top: 110px;
+  margin-left: 200px;
 }
 @media (max-width: 991.98px) {
   .work-process-content-1 .work-process-thumb {
@@ -17321,22 +17325,22 @@ table.tbl-shopping-cart > tfoot > tr > th {
   margin-top: 30px;
 }
 .foorer-area .footer-widget-wrapper .footer-content .title {
-  font-size: 60px;
+  font-size: 36px;
   margin-bottom: 65px;
 }
 @media (max-width: 1199.98px) {
   .foorer-area .footer-widget-wrapper .footer-content .title {
-    font-size: 50px;
+    font-size: 30px;
   }
 }
 @media (max-width: 767.98px) {
   .foorer-area .footer-widget-wrapper .footer-content .title {
-    font-size: 46px;
+    font-size: 25px;
   }
 }
 @media (max-width: 575.98px) {
   .foorer-area .footer-widget-wrapper .footer-content .title {
-    font-size: 38px;
+    font-size: 24px;
     margin-bottom: 40px;
   }
 }
