@@ -106,10 +106,10 @@ License: copyright commercial
   --line-height-heading-small: 1.4em;
 
   --h1-font-size: 100px;
-  --h2-font-size: 50px;
+  --h2-font-size: 62px;
   --h3-font-size: 30px;
-  --h4-font-size: 24px;
-  --h5-font-size: 20px;
+  --h4-font-size: 30px;
+  --h5-font-size: 25px;
   --h6-font-size: 16px;
 
   --h1-font-weight: 700;
@@ -129,7 +129,7 @@ License: copyright commercial
   --sec-title-font-size: 50px;
   --sec-title-font-weight: var(--h2-font-weight);
 
-  --container-width: 1320px;
+  --container-width: 1820px;
   --small-container-width: 1000px;
   --large-container-width: 1550px;
 
@@ -5076,7 +5076,7 @@ Section Title
   }
 }
 .sec-title .sub-title {
-  font-size: 20px;
+  font-size: 25px;
   font-weight: 400;
   line-height: 1;
   position: relative;
@@ -6253,7 +6253,7 @@ Section Title
   height: 600px;
   background: rgba(255, 255, 255, 0.14);
   top: 0;
-  right: 45px;
+  right: 0px;
 }
 @media (max-width: 1399.98px) {
   .feature-block .inner-block .border-line {
@@ -6363,8 +6363,7 @@ Section Title
   border: 1px solid rgba(255, 255, 255, 0.14);
   position: relative;
   margin-top: -35px;
-  z-index: 9;
-  max-width: 1400px;     
+  z-index: 9;    
   margin-left: auto;     
   margin-right: auto;
 }
@@ -7504,6 +7503,8 @@ Section Title
           mask-size: cover;
   height: 750px;
   border-radius: 70px;
+  margin-left: auto;
+  margin-right: auto;
 }
 @media (max-width: 1399.98px) {
   .about-image-1 {
@@ -7540,7 +7541,7 @@ Section Title
   }
 }
 .about-content .about-text {
-  max-width: 650px;
+  max-width: 800px;
   margin-top: 20px;
   color: #fff;
   text-align: justify;
@@ -7581,7 +7582,7 @@ Section Title
 }
 .about-content .about-list-items #who-are li 
 {
-  font-size: 16px;
+  font-size: 24px;
 }
 .about-content .about-list-items ul li {
   font-size: 16px;
@@ -10011,8 +10012,8 @@ Section Title
 .working-block-one .inner-block .content-box .text {
   color: rgba(255, 255, 255, 0.6);
   margin-top: 10px;
-  max-width: 450px;
-  font-size: 16px;
+  max-width: 650px;
+  font-size: 24px;
   font-weight: 400;
   letter-spacing: -0.02em;
 }
@@ -20269,7 +20270,7 @@ Sidebar
 }
 /* Increase only the three feature icons */
 .feature-section-2 .feature-block .icon img {
-    width: 320px;
+    width: 450px;
     height: auto;
 }
 
@@ -20311,4 +20312,37 @@ Sidebar
   display: block;  
   width: 100%;
   height: auto;
+}
+
+/* Feature section 2 - center the three boxes */
+.feature-section-2 .row {
+    justify-content: center;
+}
+.feature-section-2 .feature-block .inner-block {
+    text-align: center;
+}
+.feature-section-2 .feature-block .inner-block .icon {
+    display: block;
+    margin: 0 auto;
+}
+.feature-section-2 .feature-block .icon img {
+    max-width: 100%;
+    margin: 0 auto;
+}
+.feature-section-2 .feature-block .inner-block .content-box {
+    margin-left: 100px;
+}
+.feature-section-2 .feature-block .inner-block .content-box .text {
+    text-align: justify;
+    
+}
+
+/* about-thumb-items: align to the right side */
+.about-content .about-thumb-items.about-thumb-right {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-left: 0;
 }
