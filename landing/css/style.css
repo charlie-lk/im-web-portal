@@ -6364,6 +6364,9 @@ Section Title
   position: relative;
   margin-top: -35px;
   z-index: 9;
+  max-width: 1400px;     
+  margin-left: auto;     
+  margin-right: auto;
 }
 @media (max-width: 1199.98px) {
   .feature-section-2 {
