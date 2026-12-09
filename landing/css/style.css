@@ -5138,6 +5138,9 @@ Section Title
   margin: 0 auto;
   aspect-ratio: 1920 / 976;
   position: relative;
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 @media (max-width: 1199.98px) {
   .hero-1 {
