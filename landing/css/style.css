@@ -5134,7 +5134,7 @@ Section Title
 
 .hero-1 {
   padding: 200px;
-  max-width: 1920px;
+  max-height: 1880px;
   margin: 0 auto;
   aspect-ratio: 1920 / 976;
   position: relative;
@@ -20330,7 +20330,8 @@ Sidebar
     margin: 0 auto;
 }
 .feature-section-2 .feature-block .inner-block .content-box {
-    margin-left: 100px;
+    margin-left: auto;
+    margin-right: auto;
 }
 .feature-section-2 .feature-block .inner-block .content-box .text {
     text-align: justify;
