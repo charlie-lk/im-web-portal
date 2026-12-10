@@ -3655,7 +3655,7 @@ Scroll To Top style
 .hero-1 .hero-members-btn {
   position: absolute;
   right: 40px;
-  bottom: 40px;
+  bottom: 50px;
   z-index: 10;
   color: #fff;
   display: inline-block;
@@ -3671,14 +3671,7 @@ Scroll To Top style
   background-color: #fff;
   color: var(--theme-color2);
 }
-@media (max-width: 767px) {
-  .hero-1 .hero-members-btn {
-    right: 16px;
-    bottom: 16px;
-    padding: 0 16px;
-    font-size: 14px;
-  }
-}
+
 
 @media only screen and (max-width: 1023px) {
   .header-2 {
@@ -6377,7 +6370,6 @@ Section Title
   border-radius: 40px;
   border: 1px solid rgba(255, 255, 255, 0.14);
   position: relative;
-  margin-top: -35px;
   z-index: 9;    
   margin-left: auto;     
   margin-right: auto;
@@ -20361,4 +20353,32 @@ Sidebar
   flex-wrap: wrap;
   gap: 15px;
   margin-left: 0;
+}
+
+/* Feature section 2 - mobile carousel */
+@media (max-width: 767.98px) {
+  .feature-section-2 .feature-slider {
+    overflow: hidden;
+  }
+  .feature-section-2 .feature-slider .row.swiper-wrapper {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    margin: 0;
+  }
+  .feature-section-2 .feature-slider .swiper-slide {
+    flex: 0 0 auto;
+    margin-top: 0;
+    padding: 0 10px;
+  }
+  .feature-section-2 .feature-slider .swiper-pagination {
+    position: static;
+    margin-top: 25px;
+  }
+  .feature-section-2 .feature-slider .swiper-pagination-bullet {
+    background: #fff;
+    opacity: 0.4;
+  }
+  .feature-section-2 .feature-slider .swiper-pagination-bullet-active {
+    opacity: 1;
+  }
 }
