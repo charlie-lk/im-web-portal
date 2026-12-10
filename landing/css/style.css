@@ -3671,7 +3671,14 @@ Scroll To Top style
   background-color: #fff;
   color: var(--theme-color2);
 }
-
+@media (max-width: 767px) {
+  .hero-1 .hero-members-btn {
+    right: 16px;
+    bottom: 16px;
+    padding: 0 16px;
+    font-size: 14px;
+  }
+}
 
 @media only screen and (max-width: 1023px) {
   .header-2 {
@@ -7554,6 +7561,11 @@ Section Title
   text-align: justify;
   line-height: 34px;
 }
+@media (max-width: 767.98px) {
+  .about-content .about-text {
+    font-size: 18px;
+  }
+}
 .about-content .about-list-items {
   border: 1px solid rgba(255, 255, 255, 0.14);
   padding: 35px 50px;
@@ -7606,6 +7618,11 @@ Section Title
 @media (max-width: 1699.98px) {
   .about-content .about-list-items ul li {
     font-size: 14px;
+  }
+}
+@media (max-width: 767.98px) {
+  .about-content .about-list-items #who-are li  {
+    font-size: 15px;
   }
 }
 .about-content .about-list-items ul li:not(:last-child) {
@@ -20380,5 +20397,15 @@ Sidebar
   }
   .feature-section-2 .feature-slider .swiper-pagination-bullet-active {
     opacity: 1;
+  }
+}
+@media (max-width: 767.98px){
+  .feature-block .inner-block .content-box .text{
+    font-size: 18px;
+  }
+}
+@media (max-width: 767.98px){
+  .feature-block .inner-block .icon .feature-image{
+    width: 250px;
   }
 }
