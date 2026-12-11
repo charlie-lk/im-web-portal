@@ -7564,7 +7564,7 @@ Section Title
 @media (max-width: 767.98px) {
   .about-content .about-text {
     font-size: 14px;
-    color: rgb(255, 255, 255);
+    color: rgba(255, 255, 255, 0.6);
   }
 }
 .about-content .about-list-items {
@@ -9466,6 +9466,11 @@ Section Title
     font-size: 15px;
   }
 }
+@media (max-width: 767.98px) {
+  .faq-block-one .title-box .content .title  {
+    color: rgba(255, 255, 255, 0.6);
+  }
+}
 .faq-block-one .title-box .icon {
   max-width: 34px;
   width: 100%;
@@ -9507,6 +9512,7 @@ Section Title
 @media (max-width: 767.98px) {
   .faq-block-one .inner .text {
     font-size: 13px;
+    color: rgba(255, 255, 255, 0.6);
   }
 }
 .faq-block-one.active .title-box .content .count {
@@ -11438,6 +11444,11 @@ Section Title
 @media (max-width: 1199.98px) {
   .testimonial-block-one .inner-box .text {
     font-size: 17px;
+  }
+}
+@media (max-width: 767.98px) {
+  .testimonial-block-one .inner-box .text {
+    color: rgba(255, 255, 255, 0.6);
   }
 }
 .testimonial-block-one .inner-box .infu {
