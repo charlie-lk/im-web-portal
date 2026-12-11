@@ -3674,7 +3674,7 @@ Scroll To Top style
 @media (max-width: 767px) {
   .hero-1 .hero-members-btn {
     right: 16px;
-    bottom: 16px;
+    bottom: 80px;
     padding: 0 16px;
     font-size: 14px;
   }
@@ -5127,10 +5127,10 @@ Section Title
 }
 @media (max-width: 767.98px) {
   .sec-title .title {
-    font-size: 40px;
+    font-size: 45px;
   }
 }
-@media (max-width: 575.98px) {
+/*@media (max-width: 575.98px) {
   .sec-title .title {
     font-size: 36px;
   }
@@ -5139,7 +5139,7 @@ Section Title
   .sec-title .title {
     font-size: 28px;
   }
-}
+}*/
 
 .section-title-area {
   display: -webkit-box;
@@ -7557,13 +7557,14 @@ Section Title
 .about-content .about-text {
   max-width: 800px;
   margin-top: 20px;
-  color: #fff;
+  color: rgba(255, 255, 255, 0.6);
   text-align: justify;
   line-height: 34px;
 }
 @media (max-width: 767.98px) {
   .about-content .about-text {
-    font-size: 18px;
+    font-size: 14px;
+    color: rgb(255, 255, 255);
   }
 }
 .about-content .about-list-items {
@@ -11345,6 +11346,11 @@ Section Title
     padding: 50px 30px;
   }
 }
+@media (max-width: 767.98px) {
+  .testimonial-one .left-content {
+    display: none;
+  }
+}
 .testimonial-one .left-content .circle-box {
   position: relative;
   text-align: center;
@@ -11524,6 +11530,11 @@ Section Title
 @media (max-width: 1199.98px) {
   .testimonial-customar-area {
     padding: 30px;
+  }
+}
+@media (max-width: 767.98px) {
+  .testimonial-customar-area {
+    display: none;
   }
 }
 .testimonial-customar-area .customar-content {
@@ -20417,6 +20428,12 @@ Sidebar
   .feature-block .inner-block .icon .feature-image{
     width: 250px;
     height: auto;
+  }
+  section.work-process-section {
+    padding-top: 60px !important;
+  }
+  .mouseCursor{
+    display: none;
   }
 }
 
