@@ -20408,11 +20408,15 @@ Sidebar
     color: #fff;
   }
   .feature-section-2{
-    padding-top: 0px !important;
+    padding: 0px !important;
   }
 
   .about-content .about-thumb-items.about-thumb-right{
     justify-content: center;
+  }
+  .feature-block .inner-block .icon .feature-image{
+    width: 250px;
+    height: auto;
   }
 }
 
