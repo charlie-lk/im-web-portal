@@ -27,6 +27,25 @@
     aspect-ratio: 928 / 850;
   }
 }
+/* About section: title above the image on mobile */
+@media (max-width: 767.98px) {
+  .about-section .row {
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+  .about-section .row > :last-child,
+  .about-section .about-content {
+    display: contents;
+  }
+  .about-section .about-content > * {
+    margin-left: calc(var(--bs-gutter-x) * 0.5);
+    margin-right: calc(var(--bs-gutter-x) * 0.5);
+  }
+  .about-section .about-content > .sec-title {
+    order: -1;
+    margin-bottom: 25px !important;
+  }
+}
 
 </style>
 
