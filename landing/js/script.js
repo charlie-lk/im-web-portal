@@ -1060,3 +1060,50 @@ awardBlocks.forEach((block) => {
   toggle();
   window.addEventListener("resize", toggle);
 })();
+
+/* service-section - mobile carousel */
+(function () {
+  var section2 = document.querySelector(".service-section");
+  if (!section2 || typeof Swiper === "undefined") return;
+
+  var container = section2.querySelector(".container");
+  var row = container.querySelector(".row.g-2");
+  var slides = Array.prototype.slice.call(row.children);
+  var mobile = window.matchMedia("(max-width: 767.98px)");
+  var slider = null;
+  var dots = null;
+
+  function toggle() {
+    if (mobile.matches && !slider) {
+      container.classList.add("swiper", "service-slider");
+      row.classList.add("swiper-wrapper");
+      slides.forEach(function (s) 
+	  { s.classList.add("swiper-slide"); 
+		
+	  });
+
+      dots = document.createElement("div");
+      dots.className = "swiper-pagination";
+      container.appendChild(dots);
+
+      slider = new Swiper(container, {
+        slidesPerView: 1,
+        spaceBetween: 20,
+        speed: 600,
+        rewind: true,
+        autoplay: { delay: 4000, disableOnInteraction: false },
+        pagination: { el: dots, clickable: true }
+      });
+    } else if (!mobile.matches && slider) {
+      slider.destroy(true, true);
+      slider = null;
+      dots.remove();
+      container.classList.remove("swiper", "service-slider");
+      row.classList.remove("swiper-wrapper");
+      slides.forEach(function (s) { s.classList.remove("swiper-slide"); });
+    }
+  }
+
+  toggle();
+  window.addEventListener("resize", toggle);
+})();
