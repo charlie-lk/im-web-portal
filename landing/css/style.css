@@ -5127,7 +5127,7 @@ Section Title
 }
 @media (max-width: 767.98px) {
   .sec-title .title {
-    font-size: 45px;
+    font-size: 40px;
   }
 }
 /*@media (max-width: 575.98px) {
@@ -20434,6 +20434,9 @@ Sidebar
   }
   .mouseCursor{
     display: none;
+  }
+  .sec-title .sub-title{
+    font-size: 18px;
   }
 }
 
