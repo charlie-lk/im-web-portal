@@ -3674,7 +3674,7 @@ Scroll To Top style
 @media (max-width: 767px) {
   .hero-1 .hero-members-btn {
     right: 16px;
-    bottom: 80px;
+    bottom: calc((26.47% - 40px) * 2 / 3);
     padding: 0 16px;
     font-size: 14px;
   }
