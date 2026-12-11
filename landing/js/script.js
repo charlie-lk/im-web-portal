@@ -1107,3 +1107,70 @@ awardBlocks.forEach((block) => {
   toggle();
   window.addEventListener("resize", toggle);
 })();
+
+
+/* Course - mobile carousel */
+(function () {
+  var section3 = document.querySelector(".project-section");
+  if (!section3 || typeof Swiper === "undefined") return;
+
+  var container = section3.querySelector(".container");
+  var row = container.querySelector(".course-slider-row");
+
+  if (!row) return;
+
+  var slides = Array.prototype.slice.call(row.children);
+  var mobile = window.matchMedia("(max-width: 767.98px)");
+
+  var slider = null;
+  var dots = null;
+
+  function toggle() {
+    if (mobile.matches && !slider) {
+
+      container.classList.add("swiper", "project-slider");
+      row.classList.add("swiper-wrapper");
+
+      slides.forEach(function (s) {
+        s.classList.add("swiper-slide");
+      });
+
+      dots = document.createElement("div");
+      dots.className = "swiper-pagination";
+      row.after(dots);
+
+      slider = new Swiper(container, {
+        slidesPerView: 1,
+        spaceBetween: 20,
+        speed: 600,
+        rewind: true,
+        autoplay: {
+          delay: 4000,
+          disableOnInteraction: false
+        },
+        pagination: {
+          el: dots,
+          clickable: true
+        }
+      });
+
+    } else if (!mobile.matches && slider) {
+
+      slider.destroy(true, true);
+      slider = null;
+
+      dots.remove();
+
+      container.classList.remove("swiper", "project-slider");
+      row.classList.remove("swiper-wrapper");
+
+      slides.forEach(function (s) {
+        s.classList.remove("swiper-slide");
+      });
+    }
+  }
+
+  toggle();
+  window.addEventListener("resize", toggle);
+
+})();

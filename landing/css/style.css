@@ -20447,3 +20447,31 @@ Sidebar
     opacity: 1;
   }
 }
+
+/* Course-section - mobile carousel */
+@media (max-width: 767.98px) {
+  .project-section .project-slider {
+    overflow: hidden;
+  }
+  .project-section .project-slider .row.swiper-wrapper {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    margin: 0;
+  }
+  .project-section .project-slider .swiper-slide {
+    flex: 0 0 auto;
+    margin-top: 0;
+    padding: 0 10px;
+  }
+  .project-section .project-slider .swiper-pagination {
+    position: static;
+    margin-top: 25px;
+  }
+  .project-section .project-slider .swiper-pagination-bullet {
+    background: #fff;
+    opacity: 0.4;
+  }
+  .project-section .project-slider .swiper-pagination-bullet-active {
+    opacity: 1;
+  }
+}
