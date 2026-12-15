@@ -12348,6 +12348,18 @@ Section Title
     margin: 0 16px;
   }
 }
+/* Extra vertical space between the video section and the course section */
+@media (min-width: 1200px) {
+  .project-section {
+    margin-top: 60px;
+  }
+}
+/* Course cards: extra vertical space between the two rows of three */
+@media (min-width: 1200px) {
+  .project-section .course-slider-row {
+    row-gap: 50px;
+  }
+}
 
 .project-block .inner-block {
   margin-top: 30px;
@@ -20341,23 +20353,23 @@ Sidebar
 }
 
 .service-section .row.g-2 > div:nth-child(2) .service-block-one .inner-block {
-    background-image: url('../images/services/service-02.jpg');
+    background-image: url('../images/services/2_2.jpeg');
 }
 
 .service-section .row.g-2 > div:nth-child(3) .service-block-one .inner-block {
-    background-image:  url('../images/services/service-03.jpg');
+    background-image:  url('../images/services/3_3.jpeg');
 }
 
 .service-section .row.g-2 > div:nth-child(4) .service-block-one .inner-block {
-    background-image: url('../images/services/service-04.jpg');
+    background-image: url('../images/services/5_5.jpeg');
 }
 
 .service-section .row.g-2 > div:nth-child(5) .service-block-one .inner-block {
-    background-image: url('../images/services/service-05.jpg');
+    background-image: url('../images/services/4_4.jpeg');
 }
 
 .service-section .row.g-2 > div:nth-child(6) .service-block-one .inner-block {
-    background-image: url('../images/services/service-06.jpg');
+    background-image: url('../images/services/6_6.jpeg');
 }
 
 
