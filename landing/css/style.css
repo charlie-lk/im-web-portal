@@ -2215,6 +2215,11 @@ Scroll To Top style
   transition: all 400ms ease;
   z-index: 0;
 }
+
+.project-section .project-btn {
+    transform: translateY(-20px);
+}
+
 .btn-style-one:hover .btn-arrow-left {
   scale: 1;
 }
@@ -2280,7 +2285,7 @@ Scroll To Top style
   -ms-flex-align: center;
   align-items: center;
   border-radius: 100px;
-  font-weight: 500;
+  font-weight: 800;
   display: -webkit-inline-box;
   display: -ms-inline-flexbox;
   display: inline-flex;
@@ -7545,6 +7550,10 @@ Section Title
   -o-object-fit: cover;
      object-fit: cover;
 }
+/* Home page only: stop the scroll effect from cropping the photo */
+.row:has(.about-thumb-right) .about-image-1 img {
+  transform: none !important;
+}
 
 .about-content {
   margin-left: 70px;
@@ -7651,14 +7660,41 @@ Section Title
   margin-top: 20px;
   margin-bottom: 40px;
 }
+/* "100% Guaranteed / Register Now": centred under the photo */
+.about-content .about-thumb-right {
+  position: relative;
+  top: -150px;
+  left: calc(-35.714% - 165.6px);
+  width: fit-content;
+  transform: translateX(-50%);
+}
+.about-content .about-thumb-right .btn-style-one {
+   padding: 20.5px 80px 20.5px 50px;
+  scale: 1.17;                      
+  transform-origin: left center; 
+}
+
+.about-content .about-thumb-right .btn-style-one .btn-title {
+    font-size: 20px;
+}
+
 @media (max-width: 1399.98px) {
   .about-content .about-thumb-items {
     gap: 15px;
+  }
+  .about-content .about-thumb-right {
+    top: -370px;
+    left: calc(-50% - 24px);
   }
 }
 @media (max-width: 1199.98px) {
   .about-content .about-thumb-items {
     display: block;
+  }
+  .about-content .about-thumb-right {
+    position: static;
+    width: auto;
+    transform: none;
   }
 }
 @media (max-width: 991.98px) {
@@ -7671,6 +7707,9 @@ Section Title
 @media (max-width: 767.98px) {
   .about-content .about-thumb-items {
     display: block;
+  }
+  .about-content .about-thumb-right .btn-style-one {
+    padding: 14.5px 60px 14.5px 30px;
   }
 }
 @media (max-width: 1199.98px) {
@@ -8301,6 +8340,17 @@ Section Title
   position: relative;
   z-index: 9;
 }
+
+/* Move Service Section Heading Up */
+.service-section .sec-title {
+    transform: translateY(-40px);
+}
+
+/* Move Service Images Up */
+.service-section .row.g-2 {
+    transform: translateY(-40px);
+}
+
 @media (max-width: 1699.98px) {
   .service-section {
     margin: 0 35px;
@@ -10089,6 +10139,9 @@ Section Title
   background-color: var(--theme-color1);
 }
 
+.work-process-section {
+  padding-top: -15px;
+}
 @media (max-width: 991.98px) {
   .work-process-section {
     padding-top: 0 !important;
@@ -12311,9 +12364,28 @@ Section Title
 
 .project-section {
   margin: 0 60px;
-  padding-top: 120px;
+  padding-top: 130px;
   position: relative;
 }
+
+/* Course Details Heading Alignment */
+.project-section .sec-title {
+    transform: translateY(-60px);
+}
+
+.project-section .sec-title .row {
+    justify-content: center !important;
+}
+
+.project-section .sec-title .col-xl-7 {
+    text-align: center !important;
+}
+
+/* Move Course Images Up */
+.project-section .course-slider-row {
+    transform: translateY(-60px);
+}
+
 .project-section .light-shape {
   position: absolute;
   right: -60px;
@@ -12346,9 +12418,11 @@ Section Title
 }
 
 
+.project-section .course-slider-row {
+  row-gap: 70px;
+}
 .project-block .inner-block {
-  margin-top: 30px;
-  margin-bottom: 50px;
+  margin-top: 10px;
 }
 .project-block .inner-block .image-block {
   border-radius: 30px;
@@ -12381,7 +12455,7 @@ Section Title
 .project-block .inner-block .image-block .hover-img {
   width: 100%;
   height: 100%;
-  border-radius: 60px;
+  border-radius: 30px;
   display: block;
   -o-object-fit: cover;
      object-fit: cover;
@@ -12459,20 +12533,6 @@ Section Title
   border-radius: 5px;
   background-color: var(--theme-color1);
   display: inline-block;
-}
-.project-block .inner-block:hover .image-block .hover-img:first-child {
-  -webkit-transform: translateX(0) scaleX(1);
-  transform: translate(0) scaleX(1);
-  opacity: 1;
-  -webkit-filter: blur(0);
-  filter: blur(0);
-}
-.project-block .inner-block:hover .image-block .hover-img:nth-child(2) {
-  -webkit-transform: translateX(-50%) scaleX(2);
-  transform: translateX(-50%) scaleX(2);
-  opacity: 0;
-  -webkit-filter: blur(10px);
-  filter: blur(10px);
 }
 .project-block .inner-block:hover .image-block .arrow-icon {
   opacity: 1;
@@ -20525,3 +20585,4 @@ Sidebar
     opacity: 1;
   }
 }
+
