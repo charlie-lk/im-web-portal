@@ -3478,6 +3478,7 @@ Section Title
   position: relative;
   margin-bottom: 40px;
 }
+
 .sec-title.text-center .sub-title:before {
   right: 50%;
   -webkit-transform: translateX(50%);
@@ -7535,6 +7536,7 @@ Section Title
 .about-section .content-column .btm-box {
   margin-top: 10px;
 }
+
 
 /* About Block */
 .about-block {
