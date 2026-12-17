@@ -20604,12 +20604,12 @@ Sidebar
 
     /* CHANGE 01: Reduce space above heading by 25% */
     .project-section {
-        padding-top: 25px !important;
+        padding-top: 150px !important;
     }
 
     /* CHANGE 02: Reduce space below heading by 25% */
     .project-section .sec-title {
-        margin-bottom: 0px !important;
+        margin-bottom: 20px !important;
     }
 
 }
@@ -20693,4 +20693,7 @@ Sidebar
     transform: translate(30px, -30px);
 }
 
-
+/* Move Entire Service Section Down */
+.service-section {
+    transform: translateY(50px);
+}
