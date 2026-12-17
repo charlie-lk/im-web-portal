@@ -20562,57 +20562,6 @@ Sidebar
   }
 }
 
-
-/* Register Now button: slightly larger than the default button */
-.about-content .about-thumb-right .btn-style-one {
-  padding: 18px 72px 18px 40px;
-}
-
-
-/* Laptop View Only */
-@media (min-width: 992px) {
-
-    /* Move the entire Guaranteed + Register area upward */
-    .about-content .about-thumb-items.about-thumb-right {
-        transform: translateY(-80px);
-    }
-
-    /* Increase Register Button Size Without Changing Position */
-    .about-content .about-thumb-right .btn-style-one {
-        padding:  19px 65px 19px 40px  !important;
-    }
-
-    /* Increase Button Text Size */
-    .about-content .about-thumb-right .btn-style-one .btn-title {
-        font-size: 20px !important;
-    }
-
-    /* Increase Arrow Circle Size */
-    .about-content .about-thumb-right .btn-style-one .btn-arrow-right {
-        width: 42px;
-        height: 42px;
-    }
-
-}
-
-/* Move Testimonials Heading Up */
-.testimonial-wrapper.testimonial-one .sec-title h2 {
-    transform: translateY(-40px);
-}
-
-/* Mobile Carousel Heading - Center Alignment Only */
-
-@media (max-width: 767px) {
-    .title.tx-title.sec_title {
-        text-align: center;
-    }
-
-    /* About section star heading */
-    .about-content > div:not(.sec-title):has(> .tx-subTitle) {
-        text-align: center;
-    }
-}
-
 /* Desktops: 1025px and above */
 /* Service Section - Move Heading Up */
 @media screen and (min-width: 1025px) {
@@ -20622,24 +20571,20 @@ Sidebar
         top: -60px; /* CHANGE: Move heading upward */
     }
 
+     /* CHANGE 02: Move Images Set Up */
+    .service-section .row.g-2 {
+        position: relative;
+        top: -20px;
+    } /* CHANGE 02: Move Images Set Up */
+    .service-section .row.g-2 {
+        position: relative;
+        top: -60px;
+    }
+
 }
 
 /* Desktops: 1025px and above */
 @media screen and (min-width: 1025px) {
-
-    /* CHANGE 01: Move Service Heading Up */
-    .service-section .sec-title h2 {
-        position: relative;
-        top: -20px;
-    }
-
-    /* CHANGE 02: Move Images Set Up */
-    .service-section .row.g-2 {
-        position: relative;
-        top: -20px;
-    }
-
-}
 
     /* CHANGE: Center "පාඨමාලා විස්තර" Heading */
     .project-section .sec-title .col-xl-7.col-lg-8 {
@@ -20652,5 +20597,100 @@ Sidebar
         text-align: center !important;
     }
 
+}
+
+/* Desktops: 1025px and above */
+@media screen and (min-width: 1025px) {
+
+    /* CHANGE 01: Reduce space above heading by 25% */
+    .project-section {
+        padding-top: 25px !important;
+    }
+
+    /* CHANGE 02: Reduce space below heading by 25% */
+    .project-section .sec-title {
+        margin-bottom: 0px !important;
+    }
+
+}
+
+/* Desktop: Move Preview Sample Button Down and Align Right */
+@media (min-width: 1025px) {
+
+    /* Button එක දකුණු පැත්තට align කිරීම */
+    .project-section .project-btn {
+        display: flex;
+        justify-content: flex-end;
+
+        /* Button එක ටිකක් පහළට ගෙනයාම */
+        transform: translateY(5px);
+    }
+
+}
+
+/* Desktop: Move 100% Guaranteed and Button Set Up */
+@media (min-width: 1025px) {
+
+    .about-content .about-thumb-items.about-thumb-right {
+        transform: translateY(-30px);
+    }
+     /* Button එකේ පළල වැඩි කිරීම */
+    .about-content .about-thumb-items.about-thumb-right .btn-style-one {
+        min-width: 280px;
+        width: auto;
+        padding: 17px 40px 17px 25px;
+        white-space: nowrap;
+    }
+
+    /* Button Text එක සම්පූර්ණයෙන් පෙන්වීම */
+    .about-content .about-thumb-items.about-thumb-right .btn-style-one .btn-title {
+        font-size: 17px;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+}
+
+/* Desktop: Align Bullet Icons Before Each Sentence */
+@media (min-width: 1025px) {
+
+    /* එක් එක් වාක්‍යයේ සැකැස්ම */
+    .about-content .about-list-items ul li {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    /* Bullet Icon එකේ පිහිටීම */
+    .about-content .about-list-items ul li i {
+        flex: 0 0 20px;
+        margin-top: 5px;
+        margin-right: 0;
+    }
+
+}
+
+/* Mobile Carousel Heading - Center Alignment Only */
+
+@media (max-width: 767px) {
+    .title.tx-title.sec_title {
+        text-align: center;
+    }
+}
+
+@media (max-width: 767px) {
+    .title.tx-title.sec_title {
+        text-align: center;
+    }
+
+    /* About section star heading */
+    .about-content > div:not(.sec-title):has(> .tx-subTitle) {
+        text-align: center;
+    }
+}
+
+/* Move Testimonials Heading (පාඨමාලාව හැදෑරෑවන්ගේ අදහස් Up and Right */
+.testimonial-wrapper.testimonial-one .sec-title h2 {
+    transform: translate(30px, -30px);
+}
 
 
