@@ -2215,11 +2215,9 @@ Scroll To Top style
   transition: all 400ms ease;
   z-index: 0;
 }
-
 .project-section .project-btn {
     transform: translateY(-20px);
 }
-
 .btn-style-one:hover .btn-arrow-left {
   scale: 1;
 }
@@ -2285,7 +2283,7 @@ Scroll To Top style
   -ms-flex-align: center;
   align-items: center;
   border-radius: 100px;
-  font-weight: 800;
+  font-weight: 500;
   display: -webkit-inline-box;
   display: -ms-inline-flexbox;
   display: inline-flex;
@@ -7550,10 +7548,6 @@ Section Title
   -o-object-fit: cover;
      object-fit: cover;
 }
-/* Home page only: stop the scroll effect from cropping the photo */
-.row:has(.about-thumb-right) .about-image-1 img {
-  transform: none !important;
-}
 
 .about-content {
   margin-left: 70px;
@@ -7592,6 +7586,14 @@ Section Title
           justify-content: space-between;
   margin-top: 10px;
 }
+/* Home page checklist only (:where keeps the tablet/mobile padding rules working) */
+.about-content .about-list-items:where(:has(#who-are)) {
+  padding: 28px 20px;
+}
+.about-content .about-list-items #who-are {
+  flex: 1 1 0;
+  padding-right: calc(50% - 376px);
+}
 @media (max-width: 1699.98px) {
   .about-content .about-list-items {
     padding: 28px 20px;
@@ -7603,20 +7605,16 @@ Section Title
         flex-wrap: wrap;
     gap: 20px;
   }
+  .about-content .about-list-items #who-are {
+    flex: 0 1 auto;
+    padding-right: 0;
+  }
 }
 @media (max-width: 767.98px) {
   .about-content .about-list-items {
     padding: 30px;
   }
 }
-/* "අපෙන් ඔබට" lists: two equal-width, equal-height columns */
-.about-content .about-list-items > ul {
-  -webkit-box-flex: 1;
-      -ms-flex: 1 1 0px;
-          flex: 1 1 0;
-  min-width: 0;
-}
-
 .about-content .about-list-items #who-are li 
 {
   font-size: 24px;
@@ -7660,41 +7658,14 @@ Section Title
   margin-top: 20px;
   margin-bottom: 40px;
 }
-/* "100% Guaranteed / Register Now": centred under the photo */
-.about-content .about-thumb-right {
-  position: relative;
-  top: -150px;
-  left: calc(-35.714% - 165.6px);
-  width: fit-content;
-  transform: translateX(-50%);
-}
-.about-content .about-thumb-right .btn-style-one {
-   padding: 20.5px 80px 20.5px 50px;
-  scale: 1.17;                      
-  transform-origin: left center; 
-}
-
-.about-content .about-thumb-right .btn-style-one .btn-title {
-    font-size: 20px;
-}
-
 @media (max-width: 1399.98px) {
   .about-content .about-thumb-items {
     gap: 15px;
-  }
-  .about-content .about-thumb-right {
-    top: -370px;
-    left: calc(-50% - 24px);
   }
 }
 @media (max-width: 1199.98px) {
   .about-content .about-thumb-items {
     display: block;
-  }
-  .about-content .about-thumb-right {
-    position: static;
-    width: auto;
-    transform: none;
   }
 }
 @media (max-width: 991.98px) {
@@ -7707,9 +7678,6 @@ Section Title
 @media (max-width: 767.98px) {
   .about-content .about-thumb-items {
     display: block;
-  }
-  .about-content .about-thumb-right .btn-style-one {
-    padding: 14.5px 60px 14.5px 30px;
   }
 }
 @media (max-width: 1199.98px) {
@@ -8340,17 +8308,6 @@ Section Title
   position: relative;
   z-index: 9;
 }
-
-/* Move Service Section Heading Up */
-.service-section .sec-title {
-    transform: translateY(-40px);
-}
-
-/* Move Service Images Up */
-.service-section .row.g-2 {
-    transform: translateY(-40px);
-}
-
 @media (max-width: 1699.98px) {
   .service-section {
     margin: 0 35px;
@@ -10139,9 +10096,6 @@ Section Title
   background-color: var(--theme-color1);
 }
 
-.work-process-section {
-  padding-top: -15px;
-}
 @media (max-width: 991.98px) {
   .work-process-section {
     padding-top: 0 !important;
@@ -12364,28 +12318,11 @@ Section Title
 
 .project-section {
   margin: 0 60px;
-  padding-top: 130px;
   position: relative;
 }
-
-/* Course Details Heading Alignment */
-.project-section .sec-title {
-    transform: translateY(-60px);
-}
-
-.project-section .sec-title .row {
-    justify-content: center !important;
-}
-
-.project-section .sec-title .col-xl-7 {
-    text-align: center !important;
-}
-
-/* Move Course Images Up */
 .project-section .course-slider-row {
-    transform: translateY(-60px);
+  row-gap: 50px;
 }
-
 .project-section .light-shape {
   position: absolute;
   right: -60px;
@@ -12410,6 +12347,9 @@ Section Title
   .project-section {
     margin: 0 20px;
   }
+  .project-section .course-slider-row {
+    row-gap: 0;
+  }
 }
 @media (max-width: 469.98px) {
   .project-section {
@@ -12417,12 +12357,8 @@ Section Title
   }
 }
 
-
-.project-section .course-slider-row {
-  row-gap: 70px;
-}
 .project-block .inner-block {
-  margin-top: 10px;
+  margin-top: 30px;
 }
 .project-block .inner-block .image-block {
   border-radius: 30px;
@@ -12469,8 +12405,6 @@ Section Title
   right: 0;
   bottom: 0;
   z-index: 1;
-  -webkit-transform: translateX(50%) scaleX(2);
-  transform: translate(50%) scaleX(2);
   opacity: 0;
   -webkit-filter: blur(10px);
   filter: blur(10px);
@@ -12533,6 +12467,16 @@ Section Title
   border-radius: 5px;
   background-color: var(--theme-color1);
   display: inline-block;
+}
+.project-block .inner-block:hover .image-block .hover-img:first-child {
+  opacity: 1;
+  -webkit-filter: blur(0);
+  filter: blur(0);
+}
+.project-block .inner-block:hover .image-block .hover-img:nth-child(2) {
+  opacity: 0;
+  -webkit-filter: blur(10px);
+  filter: blur(10px);
 }
 .project-block .inner-block:hover .image-block .arrow-icon {
   opacity: 1;
@@ -20399,23 +20343,23 @@ Sidebar
 }
 
 .service-section .row.g-2 > div:nth-child(2) .service-block-one .inner-block {
-    background-image: url('../images/services/2_2.jpeg');
+    background-image: url('../images/services/service-02.jpg');
 }
 
 .service-section .row.g-2 > div:nth-child(3) .service-block-one .inner-block {
-    background-image:  url('../images/services/3_3.jpeg');
+    background-image:  url('../images/services/service-03.jpg');
 }
 
 .service-section .row.g-2 > div:nth-child(4) .service-block-one .inner-block {
-    background-image: url('../images/services/5_5.jpeg');
+    background-image: url('../images/services/service-04.jpg');
 }
 
 .service-section .row.g-2 > div:nth-child(5) .service-block-one .inner-block {
-    background-image: url('../images/services/4_4.jpeg');
+    background-image: url('../images/services/service-05.jpg');
 }
 
 .service-section .row.g-2 > div:nth-child(6) .service-block-one .inner-block {
-    background-image: url('../images/services/6_6.jpeg');
+    background-image: url('../images/services/service-06.jpg');
 }
 
 
@@ -20464,6 +20408,37 @@ Sidebar
   gap: 15px;
   margin-left: 0;
 }
+/* Side-by-side layouts: place the block under the photo.
+   padding-bottom keeps the space it used to take, so the next section stays put. */
+@media (min-width: 992px) {
+  .about-section .row:has(.about-thumb-right) {
+    position: relative;
+  }
+  .about-content:has(.about-thumb-right) {
+    padding-bottom: 198px;
+  }
+  .about-content .about-thumb-items.about-thumb-right {
+    position: absolute;
+    top: 660px;
+    left: 0;
+    width: 50%;
+    margin: 0;
+    justify-content: center;
+  }
+}
+@media (min-width: 1200px) {
+  .about-content .about-thumb-items.about-thumb-right {
+    top: 910px;
+  }
+}
+@media (min-width: 1400px) {
+  .about-content:has(.about-thumb-right) {
+    padding-bottom: 204px;
+  }
+  .about-content .about-thumb-items.about-thumb-right {
+    width: 41.6667%;
+  }
+}
 
 /* Feature section 2 - mobile carousel */
 @media (max-width: 767.98px) {
@@ -20506,6 +20481,7 @@ Sidebar
 
   .about-content .about-thumb-items.about-thumb-right{
     justify-content: center;
+    translate: 0 10px;
   }
   .feature-block .inner-block .icon .feature-image{
     width: 250px;
@@ -20585,4 +20561,96 @@ Sidebar
     opacity: 1;
   }
 }
+
+
+/* Register Now button: slightly larger than the default button */
+.about-content .about-thumb-right .btn-style-one {
+  padding: 18px 72px 18px 40px;
+}
+
+
+/* Laptop View Only */
+@media (min-width: 1024px) {
+
+    /* Move the entire Guaranteed + Register area upward */
+    .about-content .about-thumb-items.about-thumb-right {
+        transform: translateY(-80px);
+    }
+
+    /* Increase Register Button Size Without Changing Position */
+    .about-content .about-thumb-right .btn-style-one {
+        padding:  19px 65px 19px 40px  !important;
+    }
+
+    /* Increase Button Text Size */
+    .about-content .about-thumb-right .btn-style-one .btn-title {
+        font-size: 20px !important;
+    }
+
+    /* Increase Arrow Circle Size */
+    .about-content .about-thumb-right .btn-style-one .btn-arrow-right {
+        width: 42px;
+        height: 42px;
+    }
+
+}
+
+/* Move Testimonials Heading Up */
+.testimonial-wrapper.testimonial-one .sec-title h2 {
+    transform: translateY(-40px);
+}
+
+/* Mobile Carousel Heading - Center Alignment Only */
+
+@media (max-width: 767px) {
+    .title.tx-title.sec_title {
+        text-align: center;
+    }
+
+    /* About section star heading */
+    .about-content > div:not(.sec-title):has(> .tx-subTitle) {
+        text-align: center;
+    }
+}
+
+/* Desktops: 1025px and above */
+/* Service Section - Move Heading Up */
+@media screen and (min-width: 1025px) {
+
+    .service-section .sec-title h2 {
+        position: relative;
+        top: -60px; /* CHANGE: Move heading upward */
+    }
+
+}
+
+/* Desktops: 1025px and above */
+@media screen and (min-width: 1025px) {
+
+    /* CHANGE 01: Move Service Heading Up */
+    .service-section .sec-title h2 {
+        position: relative;
+        top: -20px;
+    }
+
+    /* CHANGE 02: Move Images Set Up */
+    .service-section .row.g-2 {
+        position: relative;
+        top: -20px;
+    }
+
+}
+
+    /* CHANGE: Center "පාඨමාලා විස්තර" Heading */
+    .project-section .sec-title .col-xl-7.col-lg-8 {
+        flex: 0 0 100%;
+        max-width: 100%;
+        text-align: center !important;
+    }
+
+    .project-section .sec-title h2 {
+        text-align: center !important;
+    }
+
+
 
