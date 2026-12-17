@@ -20604,12 +20604,12 @@ Sidebar
 
     /* CHANGE 01: Reduce space above heading by 25% */
     .project-section {
-        padding-top: 50px !important;
+        padding-top: 25px !important;
     }
 
     /* CHANGE 02: Reduce space below heading by 25% */
     .project-section .sec-title {
-        margin-bottom: 20px !important;
+        margin-bottom: 0px !important;
     }
 
 }
@@ -20668,3 +20668,29 @@ Sidebar
     }
 
 }
+
+/* Mobile Carousel Heading - Center Alignment Only */
+
+@media (max-width: 767px) {
+    .title.tx-title.sec_title {
+        text-align: center;
+    }
+}
+
+@media (max-width: 767px) {
+    .title.tx-title.sec_title {
+        text-align: center;
+    }
+
+    /* About section star heading */
+    .about-content > div:not(.sec-title):has(> .tx-subTitle) {
+        text-align: center;
+    }
+}
+
+/* Move Testimonials Heading (පාඨමාලාව හැදෑරෑවන්ගේ අදහස් Up and Right */
+.testimonial-wrapper.testimonial-one .sec-title h2 {
+    transform: translate(30px, -30px);
+}
+
+
