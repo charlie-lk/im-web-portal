@@ -20563,12 +20563,12 @@ Sidebar
 }
 
 /* Desktops: 1025px and above */
-/* Service Section - Move Heading Up */
+/* Service Section (මේ ප්‍රශ්න ඔබටත් තියෙනවද- Move Heading Up */
 @media screen and (min-width: 1025px) {
 
     .service-section .sec-title h2 {
         position: relative;
-        top: -60px; /* CHANGE: Move heading upward */
+        top: -40px; /* CHANGE: Move heading upward */
     }
 
      /* CHANGE 02: Move Images Set Up */
@@ -20609,7 +20609,7 @@ Sidebar
 
     /* CHANGE 02: Reduce space below heading by 25% */
     .project-section .sec-title {
-        margin-bottom: 20px !important;
+        margin-bottom: 15px !important;
     }
 
 }
@@ -20690,10 +20690,35 @@ Sidebar
 
 /* Move Testimonials Heading (පාඨමාලාව හැදෑරෑවන්ගේ අදහස් Up and Right */
 .testimonial-wrapper.testimonial-one .sec-title h2 {
-    transform: translate(30px, -30px);
+    transform: translate(50px, -30px);
+    
 }
+
+/* Center Testimonial Section Heading */
+.testimonial-wrapper .sec-title .row {
+    justify-content: center !important;
+}
+
+.testimonial-wrapper .sec-title .row > div {
+    text-align: center !important;
+}
+
+.testimonial-wrapper .sec-title h2 {
+    text-align: center !important;
+}
+
 
 /* Move Entire Service Section Down */
 .service-section {
     transform: translateY(50px);
+}
+
+/* Move Heading Up */
+.testimonial-wrapper .sec-title {
+    transform: translateY(-16px) !important;
+}
+
+/* Move Entire Testimonial Row Up */
+.testimonial-wrapper > .container > .row {
+    transform: translateY(-60px) !important;
 }
