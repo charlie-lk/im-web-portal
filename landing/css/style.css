@@ -20604,12 +20604,12 @@ Sidebar
 
     /* CHANGE 01: Reduce space above heading by 25% */
     .project-section {
-        padding-top: 75px !important;
+        padding-top: 50px !important;
     }
 
     /* CHANGE 02: Reduce space below heading by 25% */
     .project-section .sec-title {
-        margin-bottom: 45px !important;
+        margin-bottom: 20px !important;
     }
 
 }
@@ -20623,7 +20623,48 @@ Sidebar
         justify-content: flex-end;
 
         /* Button එක ටිකක් පහළට ගෙනයාම */
-        transform: translateY(10px);
+        transform: translateY(5px);
+    }
+
+}
+
+/* Desktop: Move 100% Guaranteed and Button Set Up */
+@media (min-width: 1025px) {
+
+    .about-content .about-thumb-items.about-thumb-right {
+        transform: translateY(-30px);
+    }
+     /* Button එකේ පළල වැඩි කිරීම */
+    .about-content .about-thumb-items.about-thumb-right .btn-style-one {
+        min-width: 280px;
+        width: auto;
+        padding: 17px 40px 17px 25px;
+        white-space: nowrap;
+    }
+
+    /* Button Text එක සම්පූර්ණයෙන් පෙන්වීම */
+    .about-content .about-thumb-items.about-thumb-right .btn-style-one .btn-title {
+        font-size: 17px;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+}
+
+/* Desktop: Align Bullet Icons Before Each Sentence */
+@media (min-width: 1025px) {
+
+    /* එක් එක් වාක්‍යයේ සැකැස්ම */
+    .about-content .about-list-items ul li {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    /* Bullet Icon එකේ පිහිටීම */
+    .about-content .about-list-items ul li i {
+        flex: 0 0 20px;
+        margin-top: 5px;
+        margin-right: 0;
     }
 
 }
