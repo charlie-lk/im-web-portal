@@ -20766,3 +20766,28 @@ Sidebar
         width: 100%;
     }
 }
+
+/* Desktops: 1025px and above */
+@media screen and (min-width: 1025px) {
+
+    /* CHANGE: Fix FAQ Heading Clipping ඔබේ ගැටලු වලට ... */
+    .faq-section {
+        position: relative;
+        z-index: 2;
+        margin-top: 60px;
+    }
+
+}
+
+/* Desktops: 1025px and above */
+@media screen and (min-width: 1025px) {
+
+    /* CHANGE: Move Entire Testimonial Box Down */
+    .testimonial-wrapper.testimonial-one {
+        position: relative;
+        top: 80px;
+    }
+
+}
+
+
