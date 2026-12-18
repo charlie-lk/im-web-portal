@@ -20753,7 +20753,7 @@ Sidebar
 @media (max-width: 767px) {
 
     .about-section > .container {
-        height: 1600px !important;
+        height: 1700px !important;
     }
 
 }
@@ -20779,7 +20779,7 @@ Sidebar
 
 }
 
-/* Desktops: 1025px and above */
+/*පාඨමාලාව හැදෑරූවන්ගේ අදාහස්  Desktops: 1025px and above */
 @media screen and (min-width: 1025px) {
 
     /* CHANGE: Move Entire Testimonial Box Down */
@@ -20790,4 +20790,33 @@ Sidebar
 
 }
 
+/* Mobile About Section Heading - Move Down */
+/* Mobile view එකේ AI Heading එක පමණක් 10px පහළට ගෙනයාම */
+
+@media (max-width: 767px) {
+    .about-section .about-content .sec-title h2.title.tx-title.sec_title {
+        transform: translateY(17px);
+    }
+}
+
+/* Mobile Feature Section - Move Down */
+/* Mobile view එකේ Feature Section එක 35px පහළට ගෙනයාම */
+
+@media (max-width: 767px) {
+    .feature-section-2 {
+        position: relative;
+        top: 20px;
+    }
+}
+
+
+/* Mobile Feature Slider - Move Down */
+/* Mobile view එකේ Feature Slider එක පමණක් 29px පහළට ගෙනයාම */
+
+@media (max-width: 767.98px) {
+    .feature-section-2 .feature-slider {
+        position: relative;
+        top: 29px;
+    }
+}
 
