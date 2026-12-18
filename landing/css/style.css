@@ -7818,6 +7818,7 @@ Section Title
   position: absolute;
   top: -360px;
   right: -100px;
+  height: 0;
 }
 @media (max-width: 1199.98px) {
   .about-section .light-shape-1 {
@@ -20721,4 +20722,47 @@ Sidebar
 /* Move Entire Testimonial Row Up */
 .testimonial-wrapper > .container > .row {
     transform: translateY(-60px) !important;
+}
+
+
+/* ඔබේ ඕනෑම විමසීමකට අපි සූදානම් Move Email Section to Right */
+.contact-section .contact-list-items > .contact-list:last-child {
+    position: relative !important;
+    left: 20px !important;
+}
+
+
+/* Keep Contact Description in One Line */
+.contact-section .contact-content-1 .contact-list-items .contact-list .contact-icon p {
+    white-space: nowrap !important;
+    max-width: none !important;
+}
+
+/* Align Contact Form Submit Button to the Right */
+.contact-form-style-1 .contact-form-box .contact-button {
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* About Section Container Height */
+.about-section > .container {
+    height: 1070px !important;
+}
+
+/* Phones: 0 - 767px */
+@media (max-width: 767px) {
+
+    .about-section > .container {
+        height: 1600px !important;
+    }
+
+}
+
+/*පාඨමාලාව හැදෑරූවන්ගේ අදාහස් Phones: 0 - 767px */
+@media (max-width: 767px) {
+    .testimonial-wrapper.testimonial-one .sec-title h2 {
+        text-align: center !important;
+        transform: translateY(-30px) !important;
+        width: 100%;
+    }
 }
