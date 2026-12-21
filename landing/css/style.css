@@ -17330,11 +17330,12 @@ table.tbl-shopping-cart > tfoot > tr > th {
   -webkit-box-align: center;
       -ms-flex-align: center;
           align-items: center;
+          transform: translateY(-20px);
   -webkit-box-pack: justify;
       -ms-flex-pack: justify;
           justify-content: space-between;
   border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-  padding-bottom: 50px;
+  padding-bottom: 20px;
 }
 @media (max-width: 767.98px) {
   .foorer-area .footer-top-wrapper {
@@ -17346,6 +17347,7 @@ table.tbl-shopping-cart > tfoot > tr > th {
 }
 .foorer-area .footer-top-wrapper .footer-info {
   text-align: right;
+  transform: translateY(-20px);
 }
 .foorer-area .footer-top-wrapper .footer-info .mail {
   font-size: 20px;
@@ -17416,7 +17418,7 @@ table.tbl-shopping-cart > tfoot > tr > th {
 .foorer-area .footer-widget-wrapper .footer-content .title-2 {
   font-size: 20px;
   color: #fff;
-  margin-bottom: 20px;
+  margin-bottom: 31px;
 }
 .foorer-area .footer-widget-wrapper .footer-content .form-group {
   position: relative;
@@ -17636,7 +17638,7 @@ table.tbl-shopping-cart > tfoot > tr > th {
 }
 
 .footer-section {
-  padding-top: 40px;
+  padding-top: 115px;
   padding-bottom: 40px;
   position: relative;
 }
@@ -20506,8 +20508,8 @@ Sidebar
     font-size: 18px;
   }
   .section-padding{
-    padding-top: 80px !important;
-    padding-bottom: 50px !important;
+    padding-top: 36px !important;
+    padding-bottom: 0px !important;
   }
   .work-process-content-1{
     text-align: center;
@@ -20907,6 +20909,7 @@ Sidebar
 @media only screen and (min-width: 1025px) {
     .footer-contact-button {
         margin-top: 20px;
+         transform: translateY(20px);
     }
 
     .footer-contact-button .btn-style-one {
@@ -20915,9 +20918,51 @@ Sidebar
     }
 }
 
+/* Phones: 0 - 767px දැන්ම ලියපදිංචි වන්න*/
+
+@media (max-width: 767px) {
+    .footer-contact-button {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+    }
+}
+
 /* Reduce FAQ Heading Bottom Space - Mobile ඔබේ ගැටලු වලට..... */
 @media only screen and (max-width: 767px) {
     .faq-section .sec-title.mb-60 {
         margin-bottom: 20px !important;
     }
+}
+
+
+/* Phones: 0 - 767px */
+
+/* Footer Widgets - Side by Side */
+@media (max-width: 767px) {
+    .footer-widget-wrapper .row > .col-xl-2.col-sm-6.col-md-6.col-lg-3 {
+        flex: 0 0 50%;
+        max-width: 50%;
+        transform: translateY(15px);
+    }
+}
+
+/* Phones: 0 - 767px */
+@media (max-width: 767px) {
+
+    .footer-area .footer-top-wrapper .footer-info {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        transform: translateY(-20px);
+    }
+
+    .footer-area .footer-top-wrapper .footer-info .mail,
+    .footer-area .footer-top-wrapper .footer-info .phone {
+        display: block;
+        text-align: center;
+    }
+
 }
