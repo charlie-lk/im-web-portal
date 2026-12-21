@@ -20499,7 +20499,7 @@ Sidebar
     translate: 0 -40px;
   }
   .service-space{
-    translate: 0 20px;
+    translate: 0 15px;
   }
   .mouseCursor{
     display: none;
@@ -20525,6 +20525,7 @@ Sidebar
     flex-wrap: nowrap;
     justify-content: flex-start;
     margin: 0;
+    margin-top: -25px;
   }
   .service-section .service-slider .swiper-slide {
     flex: 0 0 auto;
@@ -20862,7 +20863,7 @@ Sidebar
 @media (max-width: 767px) {
 
     .about-content .about-thumb-items.about-thumb-right {
-        translate: 0 -55px;
+        translate: 0 -45px;
     }
 
 }
