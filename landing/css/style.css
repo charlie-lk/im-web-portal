@@ -20493,6 +20493,12 @@ Sidebar
     padding-top: 0px !important;
     padding-bottom: 0px !important;
   }
+  .work-space{
+    translate: 0 -40px;
+  }
+  .service-space{
+    translate: 0 20px;
+  }
   .mouseCursor{
     display: none;
   }
@@ -20854,7 +20860,7 @@ Sidebar
 @media (max-width: 767px) {
 
     .about-content .about-thumb-items.about-thumb-right {
-        translate: 0 -40px;
+        translate: 0 -55px;
     }
 
 }
