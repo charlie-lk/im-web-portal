@@ -17636,6 +17636,7 @@ table.tbl-shopping-cart > tfoot > tr > th {
 }
 
 .footer-section {
+  padding-top: 40px;
   padding-bottom: 40px;
   position: relative;
 }
@@ -20584,6 +20585,7 @@ Sidebar
 
 }
 
+
 /* Desktops: 1025px and above */
 @media screen and (min-width: 1025px) {
 
@@ -20596,6 +20598,16 @@ Sidebar
 
     .project-section .sec-title h2 {
         text-align: center !important;
+    }
+
+}
+
+/* Phones: 0 - 767px */
+@media (max-width: 767px) {
+
+    /* Move only the "පාඨමාලා විස්තර" heading downward */
+    .project-section .sec-title h2 {
+        transform: translateY(20px);
     }
 
 }
@@ -20738,10 +20750,11 @@ Sidebar
     max-width: none !important;
 }
 
-/* Align Contact Form Submit Button to the Right */
+/* Align Contact Form Submit Button to the Right ගැටලුව යොමු කරන්න */
 .contact-form-style-1 .contact-form-box .contact-button {
     display: flex;
     justify-content: flex-end;
+    justify-content: center;
 }
 
 /* About Section Container Height */
@@ -20774,7 +20787,7 @@ Sidebar
     .faq-section {
         position: relative;
         z-index: 2;
-        margin-top: 60px;
+        margin-top: 100px;
     }
 
 }
@@ -20820,3 +20833,38 @@ Sidebar
     }
 }
 
+/* Desktops: 1025px and above */
+@media (min-width: 1025px) {
+
+    /* Move Footer Form Container 20px to the Right */
+    .footer-widget-wrapper .col-xl-5 {
+        transform: translateX(40px);
+    }
+
+}
+
+/* Desktops: 1025px and above */
+@media (min-width: 1025px) {
+    .contact-section .row.align-items-center > .col-lg-6:first-child {
+        position: relative;
+        left: 40px;
+    }
+}
+
+/* Phones: 0 - 767px btn ලියපදිංචි වන්න */
+@media (max-width: 767px) {
+
+    .about-content .about-thumb-items.about-thumb-right {
+        translate: 0 -40px;
+    }
+
+}
+
+ /* Phones: 0 - 767px btn ඔබේ ගැටලු */
+@media (max-width: 767px) {
+     .faq-section {
+        position: relative;
+        z-index: 2;
+        margin-top: -20px;
+}
+}
