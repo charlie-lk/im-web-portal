@@ -20754,7 +20754,6 @@ Sidebar
 .contact-form-style-1 .contact-form-box .contact-button {
     display: flex;
     justify-content: flex-end;
-    justify-content: center;
 }
 
 /* About Section Container Height */
@@ -20766,7 +20765,7 @@ Sidebar
 @media (max-width: 767px) {
 
     .about-section > .container {
-        height: 1550px !important;
+        height: 1475px !important;
     }
 
 }
@@ -20867,4 +20866,52 @@ Sidebar
         z-index: 2;
         margin-top: -20px;
 }
+}
+
+/* Desktops: 1025px and above copyright*/
+@media (min-width: 1025px) {
+    .footer-bottom-wrapper > p {
+        font-size: 16px !important;
+    }
+
+    /* Desktops: 1025px and above */
+    .footer-bottom-wrapper > p {
+        position: relative;
+        left: 40px !important;
+    }
+}
+
+@media (max-width: 767px) {
+    .footer-bottom-wrapper > p {
+        font-size: 16px !important;
+    }
+  }
+
+/* Align Contact Form Submit Button to the Right ගැටලුව යොමු කරන්න */
+
+@media (max-width: 767px) {
+.contact-form-style-1 .contact-form-box .contact-button {
+    display: flex;
+    justify-content: flex-end;
+    justify-content: center;
+}
+}
+
+/* Footer Contact Button - Desktop Only දැන්ම ලියපදිංචි වන්න */
+@media only screen and (min-width: 1025px) {
+    .footer-contact-button {
+        margin-top: 20px;
+    }
+
+    .footer-contact-button .btn-style-one {
+        display: inline-flex;
+        text-decoration: none;
+    }
+}
+
+/* Reduce FAQ Heading Bottom Space - Mobile ඔබේ ගැටලු වලට..... */
+@media only screen and (max-width: 767px) {
+    .faq-section .sec-title.mb-60 {
+        margin-bottom: 20px !important;
+    }
 }
