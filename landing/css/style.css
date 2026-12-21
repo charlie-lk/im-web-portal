@@ -17342,23 +17342,23 @@ table.tbl-shopping-cart > tfoot > tr > th {
     -ms-flex-wrap: wrap;
         flex-wrap: wrap;
     gap: 30px;
-    padding-bottom: 30px;
+    padding-bottom: 0px;
   }
 }
 .foorer-area .footer-top-wrapper .footer-info {
   text-align: right;
-  transform: translateY(-20px);
+  transform: translateY(-50px);
 }
 .foorer-area .footer-top-wrapper .footer-info .mail {
   font-size: 20px;
   font-weight: 500;
   color: var(--text-color);
   display: block;
-  margin-bottom: 4px;
+  margin-bottom: -13px;
 }
 @media (max-width: 767.98px) {
   .foorer-area .footer-top-wrapper .footer-info .mail {
-    font-size: 17px;
+    font-size: 13px;
   }
 }
 .foorer-area .footer-top-wrapper .footer-info .phone {
@@ -17368,11 +17368,13 @@ table.tbl-shopping-cart > tfoot > tr > th {
 }
 @media (max-width: 767.98px) {
   .foorer-area .footer-top-wrapper .footer-info .phone {
-    font-size: 28px;
-  }
+    font-size: 19px;
 }
+  }
+
+
 .foorer-area .footer-widget-wrapper {
-  padding: 40px 0 80px;
+  padding: 0px 0 80px;
   position: relative;
   z-index: 9;
 }
@@ -20941,22 +20943,38 @@ Sidebar
     }
 }
 
+
 /* Phones: 0 - 767px */
-@media (max-width: 767px) {
+@media (min-width: 0px) and (max-width: 767px) {
 
-    .footer-area .footer-top-wrapper .footer-info {
+    /* Footer contact (email + phone): own full-width row, centered */
+    .foorer-area .footer-top-wrapper .footer-info {
         width: 100%;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        transform: translateY(-20px);
-    }
-
-    .footer-area .footer-top-wrapper .footer-info .mail,
-    .footer-area .footer-top-wrapper .footer-info .phone {
-        display: block;
         text-align: center;
     }
 
+}
+
+@media (max-width: 767px) {
+    .footer-top-wrapper {
+        height: 220px !important;
+    }
+}
+
+
+/* Desktops: 1025px and above footer email*/
+
+@media only screen and (min-width: 1025px) {
+.foorer-area .footer-top-wrapper .footer-info {
+  text-align: right;
+  transform: translateY(-0px);
+}
+
+.foorer-area .footer-top-wrapper .footer-info .mail {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--text-color);
+  display: block;
+  margin-bottom: 10px;
+}
 }
