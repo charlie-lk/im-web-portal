@@ -20530,7 +20530,7 @@ Sidebar
     flex-wrap: nowrap;
     justify-content: flex-start;
     margin: 0;
-    margin-top: -35px;
+    margin-top: -30px;
   }
   .service-section .service-slider .swiper-slide {
     flex: 0 0 auto;
@@ -20779,8 +20779,8 @@ Sidebar
 @media (max-width: 767px) {
 
     .testimonial-wrapper .testimonial-space {
-        transform: translateY(-25px) !important;
-        margin-bottom: -10px;
+        transform: translateY(-40px) !important;
+        margin-bottom: -25px;
     }
 
 }
@@ -20960,6 +20960,16 @@ Sidebar
 }
 
 
+/* brand and video section spacing */
+@media (max-width: 767px) {
+  .brand-section {
+    padding-bottom: 0px !important;
+    margin-top: -20px;
+  }
+  .video-section{
+    margin-top: -25px;
+  }
+}
 /* Phones: 0 - 767px */
 
 /* Footer Widgets - Side by Side */
