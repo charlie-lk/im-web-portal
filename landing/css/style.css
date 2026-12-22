@@ -13695,7 +13695,7 @@ Section Title
     .contact-content-1 .contact-text {
         line-height: 1.6;
         font-size: 16px;
-        text-align: justify;
+        text-align: left;
          margin-top: -5px; /* Move text slightly downward */
     }
 }
@@ -17656,7 +17656,7 @@ table.tbl-shopping-cart > tfoot > tr > th {
 }
 
 .footer-section {
-  padding-top: 60px;
+  padding-top: 43px;
   padding-bottom: 40px;
   position: relative;
 }
@@ -21062,7 +21062,7 @@ Sidebar
 @media only screen and (max-width: 767px) {
 
     .footer-section .footer-content h2.title {
-        text-align: justify !important;
+        text-align: left !important;
         line-height: 1.2 !important;
         font-family: 'Beatrice Trial';
     }
@@ -21075,3 +21075,27 @@ Sidebar
     }
 
 }
+
+/* Phones: 0 - 767px footer logo*/
+@media only screen and (max-width: 767px) {
+
+    .footer-section .footer-top-wrapper .footer-logo {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box;
+    }
+
+    .footer-section .footer-top-wrapper .footer-logo img {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        object-fit: contain;
+        margin: 0 auto;
+    }
+
+}
+
+
+
