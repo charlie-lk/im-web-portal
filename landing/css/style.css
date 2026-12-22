@@ -20803,8 +20803,8 @@ Sidebar
 @media (max-width: 767px) {
 
     .testimonial-wrapper .testimonial-space {
-        transform: translateY(-40px) !important;
-        margin-bottom: -25px;
+        transform: translateY(-20px) !important;
+        margin-bottom: -10px;
     }
 
 }
@@ -20866,7 +20866,7 @@ Sidebar
 @media (max-width: 767px) {
     .feature-section-2 {
         position: relative;
-        top: 20px;
+        top: 5px;
     }
 }
 
