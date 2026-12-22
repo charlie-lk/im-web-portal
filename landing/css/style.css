@@ -17330,33 +17330,35 @@ table.tbl-shopping-cart > tfoot > tr > th {
   -webkit-box-align: center;
       -ms-flex-align: center;
           align-items: center;
+          transform: translateY(-20px);
   -webkit-box-pack: justify;
       -ms-flex-pack: justify;
           justify-content: space-between;
   border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-  padding-bottom: 50px;
+  padding-bottom: 20px;
 }
 @media (max-width: 767.98px) {
   .foorer-area .footer-top-wrapper {
     -ms-flex-wrap: wrap;
         flex-wrap: wrap;
     gap: 30px;
-    padding-bottom: 30px;
+    padding-bottom: 0px;
   }
 }
 .foorer-area .footer-top-wrapper .footer-info {
   text-align: right;
+  transform: translateY(-50px);
 }
 .foorer-area .footer-top-wrapper .footer-info .mail {
   font-size: 20px;
   font-weight: 500;
   color: var(--text-color);
   display: block;
-  margin-bottom: 4px;
+  margin-bottom: -13px;
 }
 @media (max-width: 767.98px) {
   .foorer-area .footer-top-wrapper .footer-info .mail {
-    font-size: 17px;
+    font-size: 13px;
   }
 }
 .foorer-area .footer-top-wrapper .footer-info .phone {
@@ -17366,11 +17368,13 @@ table.tbl-shopping-cart > tfoot > tr > th {
 }
 @media (max-width: 767.98px) {
   .foorer-area .footer-top-wrapper .footer-info .phone {
-    font-size: 28px;
-  }
+    font-size: 19px;
 }
+  }
+
+
 .foorer-area .footer-widget-wrapper {
-  padding: 40px 0 80px;
+  padding: 0px 0 80px;
   position: relative;
   z-index: 9;
 }
@@ -17416,7 +17420,7 @@ table.tbl-shopping-cart > tfoot > tr > th {
 .foorer-area .footer-widget-wrapper .footer-content .title-2 {
   font-size: 20px;
   color: #fff;
-  margin-bottom: 20px;
+  margin-bottom: 31px;
 }
 .foorer-area .footer-widget-wrapper .footer-content .form-group {
   position: relative;
@@ -17636,7 +17640,7 @@ table.tbl-shopping-cart > tfoot > tr > th {
 }
 
 .footer-section {
-  padding-top: 40px;
+  padding-top: 60px;
   padding-bottom: 40px;
   position: relative;
 }
@@ -20506,8 +20510,8 @@ Sidebar
     font-size: 18px;
   }
   .section-padding{
-    padding-top: 80px !important;
-    padding-bottom: 50px !important;
+    padding-top: 70px !important;
+    padding-bottom:40px !important;
   }
   .work-process-content-1{
     text-align: center;
@@ -20929,11 +20933,22 @@ Sidebar
 @media only screen and (min-width: 1025px) {
     .footer-contact-button {
         margin-top: 20px;
+         transform: translateY(20px);
     }
 
     .footer-contact-button .btn-style-one {
         display: inline-flex;
         text-decoration: none;
+    }
+}
+
+/* Phones: 0 - 767px දැන්ම ලියපදිංචි වන්න*/
+
+@media (max-width: 767px) {
+    .footer-contact-button {
+        display: flex;
+        justify-content: center;
+        width: 100%;
     }
 }
 
@@ -20954,4 +20969,50 @@ Sidebar
   .video-section{
     margin-top: -25px;
   }
+}
+/* Phones: 0 - 767px */
+
+/* Footer Widgets - Side by Side */
+@media (max-width: 767px) {
+    .footer-widget-wrapper .row > .col-xl-2.col-sm-6.col-md-6.col-lg-3 {
+        flex: 0 0 50%;
+        max-width: 50%;
+        transform: translateY(15px);
+    }
+}
+
+
+/* Phones: 0 - 767px */
+@media (min-width: 0px) and (max-width: 767px) {
+
+    /* Footer contact (email + phone): own full-width row, centered */
+    .foorer-area .footer-top-wrapper .footer-info {
+        width: 100%;
+        text-align: center;
+    }
+
+}
+
+@media (max-width: 767px) {
+    .footer-top-wrapper {
+        height: 220px !important;
+    }
+}
+
+
+/* Desktops: 1025px and above footer email*/
+
+@media only screen and (min-width: 1025px) {
+.foorer-area .footer-top-wrapper .footer-info {
+  text-align: right;
+  transform: translateY(-0px);
+}
+
+.foorer-area .footer-top-wrapper .footer-info .mail {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--text-color);
+  display: block;
+  margin-bottom: 10px;
+}
 }
