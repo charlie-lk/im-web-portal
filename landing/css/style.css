@@ -86,7 +86,7 @@ License: copyright commercial
   --border-color2-rgba: rgba(245, 243, 231, 0.13);
 
   /* Main Text Colors */
-  --text-color: #EED9BA;
+  --text-color: #ffffff;
   --headings-color: #E9C16B;
 
   /* Link Colors */
@@ -13607,6 +13607,7 @@ Section Title
   z-index: 9;
   background-color: var(--theme-color2);
   border: 1px solid rgba(255, 255, 255, 0.13);
+  margin-top: 50px;
 }
 .contact-section .vec-shape {
   position: absolute;
@@ -13687,6 +13688,20 @@ Section Title
   max-width: 536px;
   margin-top: 20px;
 }
+
+
+/* Contact Text - Mobile Only */
+@media (max-width: 767px) {
+    .contact-content-1 .contact-text {
+        line-height: 1.6;
+        font-size: 16px;
+        text-align: justify;
+         margin-top: -5px; /* Move text slightly downward */
+    }
+}
+
+
+
 .contact-content-1 .contact-list-items {
   display: -webkit-box;
   display: -ms-flexbox;
@@ -17343,6 +17358,7 @@ table.tbl-shopping-cart > tfoot > tr > th {
         flex-wrap: wrap;
     gap: 30px;
     padding-bottom: 0px;
+    margin-top: -50px;
   }
 }
 .foorer-area .footer-top-wrapper .footer-info {
@@ -17410,7 +17426,7 @@ table.tbl-shopping-cart > tfoot > tr > th {
 }
 @media (max-width: 575.98px) {
   .foorer-area .footer-widget-wrapper .footer-content .title {
-    font-size: 24px;
+    font-size: 15px;
     margin-bottom: 40px;
   }
 }
@@ -17596,7 +17612,7 @@ table.tbl-shopping-cart > tfoot > tr > th {
         flex-wrap: wrap;
     -webkit-box-pack: center;
         -ms-flex-pack: center;
-            justify-content: center;
+            justify-content: revert-rule;
     gap: 10px;
   }
 }
@@ -20506,6 +20522,7 @@ Sidebar
   .section-padding{
     padding-top: 70px !important;
     padding-bottom:40px !important;
+
   }
   .work-process-content-1{
     text-align: center;
@@ -20747,6 +20764,13 @@ Sidebar
     left: 20px !important;
 }
 
+@media (max-width: 767px) {
+  .contact-section .contact-list-items > .contact-list:last-child {
+    position: relative !important;
+    left: 1px !important;
+  }
+}
+
 
 /* Keep Contact Description in One Line */
 .contact-section .contact-content-1 .contact-list-items .contact-list .contact-icon p {
@@ -20888,6 +20912,7 @@ Sidebar
 @media (max-width: 767px) {
     .footer-bottom-wrapper > p {
         font-size: 16px !important;
+        left: 40px !important;
     }
   }
 
@@ -20977,4 +21002,38 @@ Sidebar
   display: block;
   margin-bottom: 10px;
 }
+}
+
+
+/* Contact Section - Mobile Only */
+@media (max-width: 767px) {
+    .contact-section {
+        margin-top: 50px !important;
+    }
+}
+
+
+/* Contact Section Heading - Move Up (Mobile Only) */
+@media (max-width: 767px) {
+    .contact-content-1 .sec-title {
+        transform: translateY(-40px);
+    }
+}
+
+/* Phones: 0 - 767px */
+@media only screen and (max-width: 767px) {
+
+    .footer-section .footer-content h2.title {
+        text-align: justify !important;
+        line-height: 1.2 !important;
+        font-family: 'Beatrice Trial';
+    }
+
+    .footer-section .footer-content h2.title br {
+        display: block;
+        content: "";
+        margin-bottom: 15px;
+        font-family: 'Beatrice Trial';
+    }
+
 }
