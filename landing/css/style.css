@@ -20494,7 +20494,7 @@ Sidebar
     height: auto;
   }
   section.work-process-section {
-    padding-top: 0px !important;
+    padding-top: 15px !important;
     padding-bottom: 0px !important;
   }
   .work-space{
@@ -20516,6 +20516,9 @@ Sidebar
   .work-process-content-1{
     text-align: center;
   }
+  .work-process-content-1 .work-subtext-space{
+    transform: translateY(10px);
+  }
 }
 
 /* service-section - mobile carousel */
@@ -20527,7 +20530,7 @@ Sidebar
     flex-wrap: nowrap;
     justify-content: flex-start;
     margin: 0;
-    margin-top: -25px;
+    margin-top: -35px;
   }
   .service-section .service-slider .swiper-slide {
     flex: 0 0 auto;
@@ -20772,6 +20775,17 @@ Sidebar
     height: 1070px !important;
 }
 
+/* .testimonial-wrapper space */
+@media (max-width: 767px) {
+
+    .testimonial-wrapper .testimonial-space {
+        transform: translateY(-25px) !important;
+        margin-bottom: -10px;
+    }
+
+}
+
+
 /* Phones: 0 - 767px */
 @media (max-width: 767px) {
 
@@ -20875,8 +20889,15 @@ Sidebar
      .faq-section {
         position: relative;
         z-index: 2;
-        margin-top: -20px;
+        margin-top: -30px;
 }
+}
+
+ /* faq- section spaceing */
+@media (max-width: 767px){
+  .faq-section .container .faq-space{
+    margin-top: -30px;
+  }
 }
 
 /* Desktops: 1025px and above copyright*/
