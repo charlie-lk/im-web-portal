@@ -110,7 +110,7 @@
   transform: rotate(40deg);
 }
 .courses-page .course-row .sec-title .title {
-  font-size: 142px;
+  font-size: 48px;
   font-weight: 500;
   line-height: 1;
   margin: -22px 0 0 -8px;
@@ -118,7 +118,7 @@
 .courses-page .course-row .about-content .about-text {
   max-width: none;
   margin-top: 22px;
-  font-size: 22px;
+  font-size: 18px;
   line-height: 43px;
 }
 
@@ -154,6 +154,15 @@
   flex: none;
   font-size: 16px;
   color: #a3262a;
+}
+.courses-page .course-modules .module-detail{
+  color: white;
+  font-size: 14px;
+  padding-bottom: 10px;
+  padding-left: 33px;
+}
+.courses-page .course-modules li span{
+  color: var(--headings-color);
 }
 
 /* ---------- Video preview (reuses .blog-details + .sidebar) ---------- */
