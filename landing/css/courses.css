@@ -1,0 +1,289 @@
+/* ==========================================================
+   courses.html – page specific styles
+   Loaded after css/style.css. Everything is scoped to
+   .courses-page so no other page is affected.
+   Desktop values are measured from the mockup at 1920px.
+   ========================================================== */
+
+/* ---------- Hero (reuses .hero-section.hero-1) ---------- */
+.courses-page .courses-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 0;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  aspect-ratio: 1132 / 293;
+  background-color: #020f2b;
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+.courses-page .courses-hero__copy {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 0 0 4.4vw 4.1vw;
+}
+.courses-page .courses-hero__title {
+  font-family: var(--heading-font-family);
+  font-size: 4.12vw;
+  font-weight: 700;
+  line-height: 1.12;
+  color: #fff;
+  margin: 0;
+}
+.courses-page .courses-hero__title span {
+  display: block;
+  width: fit-content;
+  font-size: 1.16em;
+  background: linear-gradient(180deg, #fdf0c4 15%, #e9b64c 85%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.courses-page .courses-hero__text {
+  margin: 1vw 0 0;
+  font-family: var(--heading-font-family);
+  font-size: 1.74vw;
+  line-height: 1.35;
+  color: #fff;
+}
+.courses-page .hero-1 .hero-members-btn {
+  right: auto;
+  left: 5.5vw;
+  bottom: 3.1vw;
+  height: 48px;
+  line-height: 46px;
+  padding: 0 20px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* ---------- Course rows (reuses .about-section) ---------- */
+.courses-page .course-row {
+  padding: 46px 0 84px;
+  background-color: var(--body-bg);
+  background-image: url('../images/icons/video-shape-1-1.png');
+  background-repeat: no-repeat;
+  background-position: 0 -481px;
+  overflow: hidden;
+}
+.courses-page .course-row__grid {
+  display: grid;
+  grid-template-columns: 446px minmax(0, 1fr) 585px;
+  grid-template-areas: "image content modules";
+  column-gap: 34px;
+  align-items: start;
+}
+.courses-page .course-row__image {
+  grid-area: image;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 446 / 518;
+  -webkit-mask: none;
+  mask: none;
+}
+.courses-page .course-row__image img {
+  border-radius: 30px;
+}
+.courses-page .course-row .about-content {
+  grid-area: content;
+  margin: 0;
+  padding: 8px 0 0 22px;
+}
+.courses-page .course-row__mark {
+  display: block;
+  margin-left: 138px;
+  font-size: 30px;
+  line-height: 1;
+  color: var(--headings-color);
+}
+.courses-page .course-row__mark::before {
+  content: "";
+  display: inline-block;
+  width: 3px;
+  height: 9px;
+  margin-right: 24px;
+  background: var(--theme-color1);
+  transform: rotate(40deg);
+}
+.courses-page .course-row .sec-title .title {
+  font-size: 142px;
+  font-weight: 500;
+  line-height: 1;
+  margin: -22px 0 0 -8px;
+}
+.courses-page .course-row .about-content .about-text {
+  max-width: none;
+  margin-top: 22px;
+  font-size: 22px;
+  line-height: 43px;
+}
+
+/* Course modules card */
+.courses-page .course-modules {
+  grid-area: modules;
+  margin-top: -20px;
+  min-height: 530px;
+  padding: 24px 45px 30px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 30px;
+}
+.courses-page .course-modules__title {
+  font-size: 50px;
+  line-height: 1.2;
+  margin-bottom: 24px;
+}
+.courses-page .course-modules ul {
+  list-style: none;
+  margin: 0 0 30px;
+  padding: 0;
+}
+.courses-page .course-modules li {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.5;
+  padding: 8.5px 0;
+}
+.courses-page .course-modules li i {
+  flex: none;
+  font-size: 16px;
+  color: #a3262a;
+}
+
+/* ---------- Video preview (reuses .blog-details + .sidebar) ---------- */
+.courses-page .course-preview {
+  padding: 72px 0 18px;
+}
+.courses-page .course-preview__heading {
+  text-align: center;
+  font-size: 70px;
+  line-height: 1.2;
+  margin-bottom: 52px;
+}
+.courses-page .course-preview .blog-details__left,
+.courses-page .course-preview .blog-details__img {
+  margin: 0;
+}
+.courses-page .course-preview .blog-details__img img {
+  width: 100%;
+}
+
+/* ---------- Footer (reuses news-details footer) ---------- */
+.courses-page .footer-section .footer-content .title {
+  font-size: 30px;
+  line-height: 1.55;
+  color: var(--headings-color);
+  margin-bottom: 50px;
+}
+
+@media (min-width: 1200px) {
+  .courses-page .footer-section { padding-top: 0; }
+  .courses-page .footer-section .footer-top-wrapper { margin-bottom: 0; padding-bottom: 62px; }
+  .courses-page .footer-section .footer-bottom-wrapper { padding-top: 34px; padding-bottom: 34px; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1699.98px) {
+  .courses-page .course-row__grid {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr);
+    column-gap: 20px;
+  }
+  .courses-page .course-row .sec-title .title { font-size: 110px; }
+  .courses-page .course-row__mark { margin-left: 100px; }
+  .courses-page .course-row .about-content .about-text { font-size: 18px; line-height: 34px; }
+  .courses-page .course-modules { padding: 24px 28px 30px; min-height: 0; }
+  .courses-page .course-modules__title { font-size: 40px; }
+  .courses-page .course-preview__heading { font-size: 56px; }
+}
+
+/* Tablet: image + text side by side, modules card underneath */
+@media (max-width: 1199.98px) {
+  .courses-page .course-row { padding: 40px 0 50px; }
+  .courses-page .course-row__grid {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    grid-template-areas:
+      "image content"
+      "modules modules";
+    row-gap: 40px;
+  }
+  .courses-page .course-row__image { max-width: none; }
+  .courses-page .course-modules { margin-top: 0; }
+  .courses-page .course-preview .sidebar { margin-top: 30px; }
+}
+
+@media (max-width: 991.98px) {
+  .courses-page .courses-hero {
+    display: block;
+    aspect-ratio: auto;
+    background-image: none !important;
+  }
+  .courses-page .courses-hero::after {
+    content: "";
+    display: block;
+    aspect-ratio: 1000 / 586;
+    background: url('../images/banner/courses-hero-mobile.jpg') center / cover no-repeat;
+    -webkit-mask: linear-gradient(transparent, #000 18%);
+    mask: linear-gradient(transparent, #000 18%);
+  }
+  .courses-page .courses-hero__copy { padding: 36px 24px 20px; }
+  .courses-page .courses-hero__title { font-size: clamp(23px, 6.1vw, 54px); }
+  .courses-page .courses-hero__text { margin-top: 14px; font-size: clamp(17px, 2.8vw, 22px); }
+  .courses-page .courses-hero__text br { display: none; }
+  .courses-page .hero-1 .hero-members-btn {
+    left: 24px;
+    bottom: 18px;
+    height: 42px;
+    line-height: 40px;
+    font-size: 15px;
+  }
+}
+
+/* Mobile: everything stacks, title first (same order as index.html) */
+@media (max-width: 767.98px) {
+  .courses-page .course-row__grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "content"
+      "image"
+      "modules";
+    row-gap: 28px;
+  }
+  .courses-page .course-row .about-content { padding: 0; }
+  .courses-page .course-row__mark { margin-left: 70px; }
+  .courses-page .course-row .sec-title .title { font-size: 76px; margin-left: -3px; }
+  .courses-page .course-row .about-content .about-text { margin-top: 14px; font-size: 16px; line-height: 30px; }
+  .courses-page .course-row__image { max-width: 446px; justify-self: center; }
+  .courses-page .course-modules { padding: 22px 20px 26px; border-radius: 22px; }
+  .courses-page .course-modules__title { font-size: 34px; margin-bottom: 14px; }
+  .courses-page .course-modules li { font-size: 15px; gap: 12px; }
+  .courses-page .course-preview { padding-top: 40px; }
+  .courses-page .course-preview__heading { font-size: 38px; margin-bottom: 26px; }
+  .courses-page .footer-section .footer-content .title { font-size: 22px; margin-bottom: 30px; }
+}
+
+/* style.css forces a fixed height (1070px, 1475px on mobile) on every
+   .about-section container; let these rows size to their content. */
+.courses-page .about-section > .container {
+  height: auto !important;
+}
+/* The mockup footer has no 3D ornament */
+.courses-page .footer-section .shape-1 {
+  display: none;
+}
+
+/* Footer fit on tablet and phone */
+@media (max-width: 1199.98px) {
+  .courses-page .footer-section .footer-top-wrapper { padding-top: 28px; }
+  .courses-page .footer-section .footer-bottom-wrapper { flex-wrap: wrap; gap: 14px; }
+  .courses-page .footer-section .social-icon { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .courses-page .footer-section .social-icon a { white-space: nowrap; margin: 0; }
+}
+@media (max-width: 575.98px) {
+  .courses-page .footer-section .footer-logo img { width: 190px; max-width: 100%; }
+}
