@@ -21106,3 +21106,33 @@ Sidebar
   background: -webkit-gradient(linear, left top, left bottom, color-stop(19.26%, rgba(0, 0, 71, 0)), color-stop(97.47%, #a55d37));
   background: linear-gradient(180deg, rgba(0, 0, 71, 0) 19.26%, #a55d37 97.47%);
 }
+
+.pulse-zoom {
+  animation: zoomIn 20s ease-in-out infinite;
+  transform-origin: 65% 55%;
+}
+
+@keyframes zoomIn {
+  0% {
+    transform: scale(1);
+  }
+
+  100% {
+    transform: scale(2.50);
+  }
+}
+
+
+.video-section-title {
+    text-align: center;
+    width: 100%;
+    margin-bottom: 30px;
+}
+
+.video-section-title h2 {
+    font-size: 65px;
+    font-weight: 700;
+    color: #E9C16B;
+    margin: 0;
+     transform: translateY(15px)
+}
