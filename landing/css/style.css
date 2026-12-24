@@ -21097,8 +21097,6 @@ Sidebar
 
 }
 
-
-
 .video-section .issues-video-1::after{
   content: none;
 }
@@ -21107,6 +21105,8 @@ Sidebar
   background: none;
   background: none;
 }
+
+
 
 .pulse-zoom {
   animation: zoomIn 35s ease-in-out infinite;
@@ -21137,4 +21137,23 @@ Sidebar
     margin: 0;
      transform: translateY(15px)
 }
+
+@media only screen and (max-width: 767px){
+
+.video-section-title {
+    text-align: center;
+    width: 100%;
+    margin-bottom: 30px;
+}
+
+.video-section-title h2 {
+    font-size: 35px;
+    font-weight: 700;
+    color: #E9C16B;
+    margin: 0;
+     transform: translateY(15px)
+}
+
+}
+
 
