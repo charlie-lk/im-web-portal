@@ -13751,6 +13751,17 @@ Section Title
   max-width: 172px;
   line-height: 1.6;
 }
+
+@media (max-width: 420.98px) {
+  .contact-content-1 .contact-list-items .contact-list .contact-icon p {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 400;
+  max-width: 172px;
+  line-height: 1.6;
+}
+}
+
 .contact-content-1 .contact-list-items .contact-list .contact-icon p a {
   color: #fff;
 }
@@ -20866,7 +20877,7 @@ Sidebar
 @media (max-width: 767px) {
     .feature-section-2 {
         position: relative;
-        top: 5px;
+        top: 27px;
     }
 }
 
@@ -20944,6 +20955,14 @@ Sidebar
     }
   }
 
+  @media (max-width: 575.98px) {
+    .footer-bottom-wrapper > p {
+        font-size: 12px !important;
+        left: 40px !important;
+    }
+  }
+
+
 /* Align Contact Form Submit Button to the Right ගැටලුව යොමු කරන්න */
 
 @media (max-width: 767px) {
@@ -20992,9 +21011,11 @@ Sidebar
     margin-top: -20px;
   }
   .video-section{
-    margin-top: -25px;
-  }
+    margin-top: -5px;
+    margin-bottom: -17px;
 }
+  }
+
 /* Phones: 0 - 767px */
 
 /* Footer Widgets - Side by Side */
@@ -21014,6 +21035,8 @@ Sidebar
     .foorer-area .footer-top-wrapper .footer-info {
         width: 100%;
         text-align: center;
+        position: relative;
+        left: 25px;
     }
 
 }
