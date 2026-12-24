@@ -6465,7 +6465,7 @@ Section Title
 }
 @media (max-width: 575.98px) {
   .video-image {
-    height: 480px;
+    height: 380px;
   }
 }
 .video-image::before {
