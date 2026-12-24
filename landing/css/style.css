@@ -6465,7 +6465,7 @@ Section Title
 }
 @media (max-width: 575.98px) {
   .video-image {
-    height: 480px;
+    height: 380px;
   }
 }
 .video-image::before {
@@ -21097,5 +21097,79 @@ Sidebar
 
 }
 
+.video-section .issues-video-1::after{
+  content: none;
+}
+
+.video-section .issues-video-1::before{
+  background: none;
+  background: none;
+}
+
+
+
+.pulse-zoom {
+  animation: zoomIn 20s ease-in-out infinite;
+  transform-origin: 55% 55%;
+}
+
+@keyframes zoomIn {
+  0% {
+    transform: scale(1);
+  }
+
+  100% {
+    transform: scale(2.50);
+  }
+}
+
+
+.video-section-title {
+    text-align: center;
+    width: 100%;
+    margin-bottom: 30px;
+}
+
+.video-section-title h2 {
+    font-size: 65px;
+    font-weight: 700;
+    color: #E9C16B;
+    margin: 0;
+     transform: translateY(15px)
+}
+
+@media only screen and (max-width: 767px){
+
+  .pulse-zoom {
+  animation: zoomIn 20s ease-in-out infinite;
+  transform-origin: 65% 55%;
+}
+
+@keyframes zoomIn {
+  0% {
+    transform: scale(1);
+  }
+
+  100% {
+    transform: scale(2.50);
+  }
+}
+
+
+.video-section-title {
+    text-align: center;
+    width: 100%;
+    margin-bottom: 30px;
+}
+
+.video-section-title h2 {
+    font-size: 35px;
+    font-weight: 700;
+    color: #E9C16B;
+    margin: 0;
+     transform: translateY(15px)
+}
+
+}
 
 
