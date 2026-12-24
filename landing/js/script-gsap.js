@@ -66,13 +66,7 @@
             ignoreMobileResize: true,
         });
     }
-    $(document).on('click', '.courses-page a[href^="#"]', function (e) {
-    const id = this.getAttribute('href');
-    if (id.length < 2 || !document.getElementById(id.slice(1))) return;
-    e.preventDefault();
-    smoother.scrollTo(id, true, "top top");
-    });
-}
+
 
 	 /* ================================
        Text Anim Js Start
