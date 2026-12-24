@@ -21104,9 +21104,10 @@ Sidebar
 }
 
 .video-section .issues-video-1::before{
-  background: -webkit-gradient(linear, left top, left bottom, color-stop(19.26%, rgba(0, 0, 71, 0)), color-stop(97.47%, #a55d37));
-  background: linear-gradient(180deg, rgba(0, 0, 71, 0) 19.26%, #a55d37 97.47%);
+  background: none;
+  background: none;
 }
+
 .pulse-zoom {
   animation: zoomIn 35s ease-in-out infinite;
   transform-origin: 55% 55%;
@@ -21137,7 +21138,3 @@ Sidebar
      transform: translateY(15px)
 }
 
-/* Remove Gradient Only From First Video Image */
-.video-section .video-image.issues-video-1::before {
-    background: transparent !important;
-}
