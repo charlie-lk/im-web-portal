@@ -21132,6 +21132,7 @@ Sidebar
 
 .pulse-zoom {
   animation: zoomIn 20s ease-in-out infinite;
+  animation-delay: 15s;
   transform-origin: 55% 55%;
 }
 
