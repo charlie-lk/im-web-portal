@@ -7561,7 +7561,6 @@ Section Title
   max-width: 800px;
   margin-top: 20px;
   color: rgba(255, 255, 255, 0.6);
-  text-align: justify;
   line-height: 34px;
 }
 @media (max-width: 767.98px) {
@@ -9469,17 +9468,17 @@ Section Title
 .faq-block-one .title-box .content .title {
   color: #fff;
   margin-bottom: 0;
-  font-size: 19px;
+  font-size: 25px;
   font-weight: 500;
 }
 @media (max-width: 1399.98px) {
   .faq-block-one .title-box .content .title {
-    font-size: 17px;
+    font-size: 23px;
   }
 }
 @media (max-width: 575.98px) {
   .faq-block-one .title-box .content .title {
-    font-size: 15px;
+    font-size: 21px;
   }
 }
 @media (max-width: 767.98px) {
@@ -9518,8 +9517,8 @@ Section Title
   }
 }
 .faq-block-one .inner .text {
-  max-width: 562px;
-  font-size: 16px;
+  max-width: 790px;
+  font-size: 20px;
   font-weight: 400;
   color: #fff;
   letter-spacing: -0.02em;
@@ -9527,7 +9526,7 @@ Section Title
 }
 @media (max-width: 767.98px) {
   .faq-block-one .inner .text {
-    font-size: 13px;
+    font-size: 17px;
     color: rgba(255, 255, 255, 0.6);
   }
 }
@@ -13643,8 +13642,8 @@ Section Title
   width: 100%;
   height: 100%;
   content: "";
-  background: -webkit-gradient(linear, left bottom, left top, color-stop(-2.38%, #000000), to(rgba(0, 0, 0, 0.54)));
-  background: linear-gradient(360deg, #000000 -2.38%, rgba(0, 0, 0, 0.54) 100%);
+  background: -webkit-gradient(linear, left bottom, left top, color-stop(-2.38%, #000000), to(rgba(0, 0, 0, 0.24)));
+  background: linear-gradient(360deg, #000000 -2.38%, rgba(0, 0, 0, 0.24) 100%);
   border-radius: 30px;
   z-index: 1;
 }
@@ -20428,7 +20427,7 @@ Sidebar
     margin-right: auto;
 }
 .feature-section-2 .feature-block .inner-block .content-box .text {
-    text-align: justify;
+    text-align: left;
     
 }
 
@@ -21196,3 +21195,26 @@ Sidebar
 }
 
 
+.video-image.video-16x9 {
+  height: auto;
+  aspect-ratio: 16 / 9;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+.video-image.video-16x9::before,
+.video-image.video-16x9::after { content: none; }
+
+.video-image.video-16x9 video,
+.video-image.video-16x9 iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 40px;
+  object-fit: cover;
+}
+@media (max-width: 767.98px) {
+  .video-image.video-16x9,
+  .video-image.video-16x9 video,
+  .video-image.video-16x9 iframe { border-radius: 16px; }
+}
