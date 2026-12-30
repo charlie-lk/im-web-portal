@@ -21131,8 +21131,8 @@ Sidebar
 
 
 .pulse-zoom {
-  animation: zoomIn 20s ease-in-out infinite both;
-  animation-delay: 15s;
+  animation: zoomIn 20s ease-in-out both;
+  animation-delay: 10s;
   transform-origin: 55% 55%;
 }
 
@@ -21164,8 +21164,8 @@ Sidebar
 @media only screen and (max-width: 767px){
 
   .pulse-zoom {
-  animation: zoomIn 20s ease-in-out infinite both;
-  animation-delay: 15s;
+  animation: zoomIn 20s ease-in-out both;
+  animation-delay: 10s;
   transform-origin: 65% 55%;
 }
 
