@@ -21220,3 +21220,12 @@ Sidebar
   .video-image.video-16x9 video,
   .video-image.video-16x9 iframe { border-radius: 16px; }
 }
+
+
+.yellow-heading {
+    color: #E9C770;
+    font-weight: 700;
+    text-shadow: 
+    0 2px 4px rgba(0, 0, 0, 0.55),
+    0 0 2px rgba(0, 0, 0, 0.35);
+}
