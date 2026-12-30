@@ -11446,7 +11446,7 @@ Section Title
   }
 }
 .testimonial-block-one .inner-box .star {
-  color: var(--theme-color1);
+  color: var(--headings-color);
   margin-bottom: 20px;
 }
 .testimonial-block-one .inner-box .text {
